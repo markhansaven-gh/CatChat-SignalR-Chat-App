@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - Account Login</title>
+</head>
+<body>
+    <main>
+        <div class="logo-container">VECTOR LOGO GOES HERE</div>
+        <form asp-controller="Acount" asp-action="Login" method="POST" class="login-form">
+            <label for="acc-log-loginalias">My Alias:</label>
+            <input id="acc-log-loginalias" type="text" name="loginalias" required>
+            <label for="acc-log-password">Password:</label>
+            <input id="acc-log-password" type="password" name="password" required>
+            <input type="submit" value="Login">
+        </form>
+        <a asp-controller="Account" asp-action="ForgotPassword" class="forgot-password-link">I forgot my password!</a>
+    </main>
+</body>
+</html>
+
+
+<!-- TODO: -->
+<!-- AccountController -> Login() -->
+<!-- AccountController -> ForgotPassword()-->

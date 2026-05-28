@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - Account Login</title>
+</head>
+<body>
+    <main>
+        <form asp-controller="Account" asp-action="RegisterNewAccount" method="POST">
+            <label for="select-gender">I am: 
+                <select id="select-gender" name="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </label>
+            <label for="acc-cre-email">Email:</label>
+            <input id="acc-cre-email" type="email" name="loginemail" placeholder="meowmixthethird@gmail.com" required>
+            <label for="acc-cre-alias">Username:</label>
+            <input id="acc-cre-alias"type="text" name="loginalias" placeholder="Meowmix III" required>
+            <label for="acc-cre-password">Password:</label>
+            <input id="acc-cre-password" type="password" name="loginpassword" placeholder="••••••••" required>
+            <label for="acc-cre-password_retyped">Retype Password:</label>
+            <input id="acc-cre-password_retyped" type="password" name="loginpassword_retyped" placeholder="••••••••" required>
+            <label for="select-best-anime">Best anime is:
+                <select id="select-best-anime" name="bestAnime">
+                    <option value="0">Naruto</option>
+                    <option value="1">Dragonball Z</option>
+                </select>
+            </label>
+            <label for="select-best-food">Best food is:
+                <select id="select-best-food" name="bestFood">
+                    <option value="0">Tuna</option>
+                    <option value="1">Meowmix Supreme</option>
+                </select>
+            </label>
+            <!-- Profile picture selector goes here? -->
+            <input type="submit" value="Create">
+        </form>     Your password has been sent to your E-mail!
+
+    </main>
+</body>
+</html>
+
+
+<!-- TODO: -->
+<!-- AccountController -> RegisterNewAccount() -->

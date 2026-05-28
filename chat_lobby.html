@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - Lobby</title>
+</head>
+<body>
+    <main>
+        <div id="chat-room-1">
+            <form asp-controller="Chat" asp-action="EnterChatroom">
+                <input type="submit" value="Enter Chatroom">
+                <div class="amount-allowed-text">2/6</div>
+                <!-- Cat profiles are tiny to lower right of enter chat container to show who's in chat room -->
+                    <ul id="cats-in-room">
+                        <img src="#">
+                        <img src="#">
+                    </ul>
+            </form>
+        </div>
+        <div id="chat-room-2">
+            <form asp-controller="Chat" asp-action="EnterChatroom">
+                <input type="submit" value="Enter Chatroom">
+                <div class="amount-allowed-text">2/2</div>
+                <!-- Cat profiles are tiny to lower right of enter chat container to show who's in chat room -->
+                    <ul id="cats-in-room">
+                        <img src="#"> <!-- Not clickable here it's just used as an indicator of which cats are present in th chat room now.-->
+                        <img src="#">
+                    </ul>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - In Chat</title>
+</head>
+<body>
+    <main>
+        <div id="header-area">
+            <a asp-controller="Chat" asp-action="LeaveChatRoom">Leave Chatroom</a>
+        </div>
+        <!-- Texts: -->
+        <div id="main-text-area">
+            <div id="main-text-box">
+                <div class="user-message-container">
+                    <div class="user-message-profile-pic"><img src="images/catprofilepics/Male/Cat_0.png"></div>
+                    <div class="user-message">Hi there how are you doing today?</div>
+                </div>
+                <div class="user-message-container">
+                    <div class="user-message-profile-pic"><img src="images/catprofilepics/Male/Cat_0.png"></div>
+                    <div class="user-message">Hi there how are you doing today?</div>
+                </div>
+            </div>
+        </div>
+        <!-- Input box: -->
+        <input type="text" id="text-input-area">
+        <input asp-controller="Chat" asp-action="SendMessage" type="submit">
+    </main>
+</body>
+</html>
