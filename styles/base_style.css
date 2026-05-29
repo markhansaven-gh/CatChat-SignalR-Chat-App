@@ -3,14 +3,15 @@
     --color-secondary-light: #FFE8C5;
     --color-tertiary-light: #ffebc5;
     --color-primary-light-text: #FFB415;
-    --color-primary-dark: #002378;
-    --color-secondary-dark: #000835;
-    --color-tertiary-dark: #000835;
+    --color-primary-dark: #0d328f;
+    --color-secondary-dark: #07057a;
+    --color-tertiary-dark: #030f55;
     --color-primary-dark-text: #002378;
     --color-primary-gradient-light: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-light) 50%);
-    --color-primary-gradient-dark: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 50%);
-    --color-border-dark: var(--color-primary-dark);
-    --color-border-light: var(--color-primary-light);
+    --color-primary-gradient-dark: linear-gradient(135deg, var(--color-primary-dark) 25%, var(--color-secondary-dark) 50%);
+    --color-border-dark: var(--color-tertiary-dark);
+    --color-border-light: var(--color-secondary-light);
+    --border-line-size: 0.2rem;
 }
 
 
@@ -27,7 +28,7 @@
 
 input {
     color: var(--color-primary-light-text);
-    border: 1px solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
     border-radius: 1.0rem;
     padding: 0.5rem;
     width: 100%;
@@ -35,16 +36,16 @@ input {
     box-sizing: border-box;
 }
 
-
 select {
-    background: var(--color-primary-dark);
+    background: var(--color-primary-gradient-dark);
     color: var(--color-primary-light-text);
-    border: 1px solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
     border-radius: 0.5rem;
     padding: 0.5rem;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    cursor:pointer;
 }
 
 
@@ -58,18 +59,12 @@ img,
 }
 
 img {
-    border: 0.2rem solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
     border-radius: 3rem;
 }
 
 main {
-    /* background-image:
-        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
-        url("../images/Backgrounds/Img_Backgrounds_WaterColorTile_A_Upsc.png");
-
-    background-repeat: repeat; */
-
-    background-color: var(--color-primary-gradient-light);
+    background: color-mix(in srgb, var(--color-primary-dark) 15%, transparent);
     width: 100dvw;
     min-height: 100dvh;
 }
@@ -86,24 +81,18 @@ main {
 
 #account-create-window-container {
     margin: 1rem;
-    background: color-mix(in srgb, var(--color-primary-light) 100%, transparent);
+    background: color-mix(in srgb, var(--color-primary-light) 80%, transparent);
     border-radius: 1rem;
     padding: 1.5rem;
-    border: 0.25rem solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
     box-shadow: 0rem 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
 }
-
-/* #select-gender-container {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-} */
 
 #select-gender {
     background: var(--color-primary-dark);
     border-radius: 11rem;
     padding: 0.3rem 1.3rem;
-    border: 1px solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
 }
 
 .input-container {
@@ -132,7 +121,7 @@ main {
 
 .images-container img {
     border-radius: 4rem;
-    border: 0.25rem solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
 }
 
 .images-container {
@@ -157,35 +146,38 @@ main {
     background: var(--color-primary-gradient-dark);
     width: 11rem;
     height: 3rem;
-    border: 1px solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
     border-radius: 25px;
-    cursor: pointer;;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-indent: 0;
 }
 
-
 #create-button {
-    font-size: 2.0rem;
     margin-top: 1rem;
+    font-size: 2.0rem;
     line-height: normal;
     height: 4rem;
 }
 
-/* Add textarea here so it shares your global text field styles */
 input, textarea { 
     background: var(--color-primary-dark);
     color: var(--color-primary-light-text);
-    border: 1px solid var(--color-border-dark);
+    border: var(--border-line-size) solid var(--color-border-dark);
     border-radius: 1.0rem;
     padding: 0.5rem;
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
+    text-indent: 1rem;
 }
 
-/* Specific tweaks for your saying box */
 #my-saying {
     font-size: 1.4rem;
-    font-family: "Caveat Brush", cursive; /* Ensures the font stays consistent */
-    resize: vertical; /* Allows users to drag it taller, but prevents it from breaking your width layout horizontally */
-    text-indent: 1.1rem; /* Indents only the very first line of text typed */
+    font-family: "Caveat Brush", cursive;
+    resize: vertical;
+    text-indent: 1.1 cursive;
+    letter-spacing: 0rem;
 }
