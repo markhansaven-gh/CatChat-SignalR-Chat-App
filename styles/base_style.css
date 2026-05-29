@@ -1,18 +1,18 @@
 :root {
-    --color-primary-light: #ffa17c;       
-    --color-secondary-light: #ffa681;     
-    --color-tertiary-light: #ffc9a8;      
-    --color-primary-light-text: #ffaa5b;  
-    --color-primary-dark: #1c4872;        
-    --color-secondary-dark: #185264;      
-    --color-tertiary-dark: #106877;       
-    --color-primary-dark-text: #092c41;   
-    --color-primary-gradient-light: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-light) 100%);
-    --color-primary-gradient-dark: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 100%);
+    --color-primary-light: hsl(29, 100%, 83%);
+    --color-secondary-light: #ffb08e;
+    --color-tertiary-light: #ffc9a8;
+    --color-primary-light-text: #ffc186;
+    --color-primary-dark: #395e8f;
+    --color-secondary-dark: #1c5d70;
+    --color-tertiary-dark: #106877;
+    --color-primary-dark-text: #092c41;
+    --color-primary-gradient-light: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-light) 75%);
+    --color-primary-gradient-dark: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 75%);
 }
 
 
-* { 
+* {
     margin: 0;
     padding: 0;
     font-family: "Caveat Brush", cursive;
@@ -23,8 +23,7 @@
     letter-spacing: 0.12rem;
 }
 
-input { 
-    background: var(--color-primary-dark);
+input {
     color: var(--color-primary-light-text);
     border: 1px solid black;
     border-radius: 1.0rem;
@@ -34,7 +33,8 @@ input {
     box-sizing: border-box;
 }
 
-select { 
+
+select {
     background: var(--color-primary-dark);
     color: var(--color-primary-light-text);
     border: 1px solid black;
@@ -45,14 +45,24 @@ select {
     box-sizing: border-box;
 }
 
+
+/* Drop shadow */
+select, 
+input, 
+img,
+#my-saying { 
+    box-shadow: 0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.6);
+    background: var(--color-primary-gradient-dark);
+}
+
 img {
     border: 0.2rem solid var(--color-primary-dark);
     border-radius: 3rem;
 }
 
-main { 
-    background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+main {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
         url("../images/Backgrounds/Img_Backgrounds_WaterColorTile_A_Upsc.png");
 
     background-repeat: repeat;
@@ -62,18 +72,23 @@ main {
     min-height: 100dvh;
 }
 
-#account-create-main-container { 
+.title-label { 
+    font-size: 0.95rem;
+    font-weight: bold;
+}
+
+#account-create-main-container {
     display: flex;
     flex-direction: column;
 }
 
 #account-create-window-container {
-  margin: 1rem;
-  background: color-mix(in srgb, var(--color-primary-light) 18%, transparent);
-  border-radius: 1rem;
-  padding: 1.5rem;
-  border: 0.25rem solid var(--color-primary-dark);
-  box-shadow: 0rem 0.5rem 1.5rem rgba(0,0,0,0.2);
+    margin: 1rem;
+    background: color-mix(in srgb, var(--color-primary-light) 18%, transparent);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 0.25rem solid var(--color-primary-dark);
+    box-shadow: 0rem 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
 }
 
 /* #select-gender-container {
@@ -82,51 +97,51 @@ main {
   justify-content: center;
 } */
 
-#select-gender { 
+#select-gender {
     background: var(--color-primary-dark);
     border-radius: 11rem;
     padding: 0.3rem 1.3rem;
     border: 1px solid black;
 }
 
-.input-container { 
+.input-container {
     margin: 0.4rem 0rem;
 }
 
-.input-container label { 
-    margin-left:0.3rem;  background: color-mix(in srgb, var(--color-primary-dark) 80%, transparent
+.input-container label {
+    margin-left: 0.3rem;
 }
 
-#form-main-entries-to-enter { 
+#form-main-entries-to-enter {
     display: flex;
     flex-direction: column;
 }
 
-.form-entry-to-enter { 
+.form-entry-to-enter {
     display: flex;
     flex-direction: column;
 }
 
-.select-the-best-container { 
+.select-the-best-container {
     display: flex;
     flex-direction: column;
 }
 
 
-.images-container img { 
+.images-container img {
     border-radius: 4rem;
     border: 0.25rem solid var(--color-primary-dark);
 }
 
-.images-container { 
+.images-container {
     display: flex;
-  flex-direction: row;
-  justify-content: center;
-  margin-top: 0.8rem;
-  margin-bottom: 0.8rem;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
 }
 
-.buttons-container { 
+.buttons-container {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -134,7 +149,7 @@ main {
     margin: 0.2rem 0rem;
 }
 
-.buttons { 
+.buttons {
     color: var(--color-primary-light-text);
     display: flex;
     background: var(--color-primary-gradient-dark);
@@ -142,8 +157,33 @@ main {
     height: 3rem;
     border: 1px solid black;
     border-radius: 25px;
+    cursor: pointer;;
 }
 
-#create-button { 
+
+#create-button {
+    font-size: 2.0rem;
     margin-top: 1rem;
+    line-height: normal;
+    height: 4rem;
+}
+
+/* Add textarea here so it shares your global text field styles */
+input, textarea { 
+    background: var(--color-primary-dark);
+    color: var(--color-primary-light-text);
+    border: 1px solid black;
+    border-radius: 1.0rem;
+    padding: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Specific tweaks for your saying box */
+#my-saying {
+    font-size: 1.4rem;
+    font-family: "Caveat Brush", cursive; /* Ensures the font stays consistent */
+    resize: vertical; /* Allows users to drag it taller, but prevents it from breaking your width layout horizontally */
+    text-indent: 1.1rem; /* Indents only the very first line of text typed */
 }
