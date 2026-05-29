@@ -1,5 +1,12 @@
+* { 
+    margin: 0;
+    padding 0:
+}
+
 main { 
-    background-color: blue;
+    background-color: lightblue;
+    width: 100dvw;
+    height: 100dvh;
 }
 
 #select-gender-container { 
