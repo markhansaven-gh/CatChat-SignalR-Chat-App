@@ -1,22 +1,57 @@
+:root {
+    --color-primary-light: #fcf0ec;       
+    --color-secondary-light: #afe3f1;     
+    --color-tertiary-light: #FDF5E6;      
+    --color-primary-light-text: #fff2e2;  
+    --color-primary-dark: #0A192F;        
+    --color-secondary-dark: #3b1d0b;      
+    --color-tertiary-dark: #2d486e;       
+    --color-primary-dark-text: #020914;   
+    --color-primary-gradient-light: linear-gradient(135deg, #ffe2d8 0%, #e9d4c1 100%);
+    --color-primary-gradient-dark: linear-gradient(135deg, #010711 0%, #11305C 100%);
+}
+
+
 * { 
     margin: 0;
     padding: 0;
+    font-family: "Caveat Brush", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.2rem;
 }
 
 main { 
-    background-color: lightblue;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
+        url("../images/Backgrounds/Img_Backgrounds_WaterColorTile_A_Upsc.png");
+
+    background-repeat: repeat;
+
+    background-color: var(--color-primary-gradient-light);
     width: 100dvw;
-    height: 100dvh;
+    min-height: 100dvh;
+}
+
+#account-create-main-container { 
+    display: flex;
+    flex-direction: column;
+}
+
+#account-create-window-container {
+  margin: 1rem;
+  background: var(--color-primary-light);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  border: 0.25rem solid black;
 }
 
 #select-gender-container { 
     display: flex;
-    width: 100dvw;
 }
 
 #form-main-entries-to-enter { 
     display: flex;
-    width: 100dvw;
     flex-direction: column;
 }
 
@@ -27,13 +62,34 @@ main {
 
 .select-the-best-container { 
     display: flex;
-    width: 100dvw;
     flex-direction: column;
 }
 
-#create-button { 
+.images-container { 
     display: flex;
-    width: 25dvw;
     flex-direction: row;
     align-items: center;
+    justify-content: center;
+}
+
+.images-container img { 
+    border-radius: 4rem;
+    border: 0.25rem solid var(--color-primary-dark);
+}
+
+.buttons-container { 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
+.buttons { 
+    color: var(--color-primary-light-text);
+    display: flex;
+    background: var(--color-primary-gradient-dark);
+    width: 11rem;
+    height: 3rem;
+    border: 1px solid black;
+    border-radius: 25px;
 }
