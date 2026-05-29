@@ -7,13 +7,13 @@
     --color-secondary-dark: #0b2c80;
     --color-tertiary-dark: #030f55;
     --color-primary-dark-text: #002378;
-    --color-primary-gradient-light: linear-gradient(60deg var(--color-primary-light) 0%, var(--color-secondary-light) 50%);
+    --color-primary-gradient-light: linear-gradient(60deg, var(--color-primary-light) 0%, var(--color-secondary-light) 50%);
     --color-primary-gradient-dark: linear-gradient(60deg, var(--color-primary-dark) 25%, var(--color-secondary-dark) 50%);
     --color-border-dark: var(--color-tertiary-dark);
     --color-border-light: var(--color-secondary-light);
     --border-line-size: 0.2rem;
 }
-border
+
 * {
     margin: 0;
     padding: 0;
@@ -29,9 +29,7 @@ border
 /* --- MASTER FORM FIELDS RULE --- */
 /* Groups all inputs, selects, and textareas into a sunken, concave design */
 input, 
-textarea, 
-select,
-#select-gender {
+textarea {
     /* Use a solid dark color so the inner concave shadows stand out cleanly */
     background: var(--color-primary-dark); 
     color: var(--color-primary-light-text);
@@ -41,7 +39,6 @@ select,
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    text-indent: 1rem;
 
     /* --- CONCAVE INSET SHADOW ENGINE --- */
     /* Shadow 1: Deep top-left inner shadow to simulate depth carve */
@@ -49,6 +46,10 @@ select,
     box-shadow: 
         inset 0.15rem 0.2rem 0.4rem rgba(0, 0, 0, 0.6), 
         inset -0.1rem -0.1rem 0.2rem rgba(255, 255, 255, 0.1);
+}
+
+textarea { 
+        text-indent: 1rem;
 }
 
 /* Specific behaviors for Select drop-downs */
@@ -65,23 +66,70 @@ select, #select-gender {
 }
 
 /* Specific behaviors for explicit submit buttons */
-input[type="submit"], .buttons {
+input[type="submit"], 
+.buttons,
+select,
+#select-gender {
+display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
     cursor: pointer;
     text-indent: 0;
-    text-align: center;
     font-size: 1.5rem;
-    padding: 0.6rem 0rem;
+    padding: 0.6rem 1rem; /* Added horizontal padding for select text breathing room */
     margin-top: 1rem;
-    
-    /* Revert buttons back to an elevated, outward popping look */
+    border: var(--border-line-size) solid var(--color-border-dark);
+    border-radius: 25px;
+    width: 11rem;
+    height: 3rem;
+    box-sizing: border-box;
+
+    /* Raised, outward-popping gradient look */
     background: var(--color-primary-gradient-dark);
+    color: var(--color-primary-light-text);
     box-shadow: 0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.4);
+    
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 /* Subtle button press feedback effect */
 input[type="submit"]:active, .buttons:active {
     transform: translateY(1px);
     box-shadow: 0rem 0.1rem 0.3rem rgba(0, 0, 0, 0.4);
+}
+
+select {
+    width: 100%;
+    margin-top: 0.2rem;
+    border-radius: 1.0rem; 
+
+    /* --- THE CENTERING ENGINE --- */
+    padding-top: 0;       /* Clears browser padding pushing text down */
+    padding-bottom: 0;    /* Clears browser padding pushing text up */
+    height: 3rem;         /* Matches your container block height exactly */
+    line-height: 3rem;    /* Mathematically forces the text to the dead center */
+}
+
+/* Specific layout adjustments for the small gender block */
+#select-gender {
+    border-radius: 11rem;
+    width: auto;
+    margin-top: 0;
+    
+    /* --- APPLY THE SAME FIX HERE --- */
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 3rem;
+    line-height: 3rem;
+}
+
+input[type="submit"]:active, 
+.buttons:active,
+select:active,
+#select-gender:active {
+    transform: translateY(2px);
+    box-shadow: 0rem 0.1rem 0.3rem rgba(0, 0, 0, 0.4); 
 }
 
 /* Layout Containers */
