@@ -1,0 +1,26 @@
+
+
+#logo-container { 
+    font-family: "Sunshiney", cursive;
+    font-weight: 400;
+    font-style: normal;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 6rem;
+    background-color: color-mix(in srgb, var(--color-tertiary-light) 35%, transparent);
+    border-radius: 2rem;
+}
+
+/* Links (Forgot Password) */
+.bottom-links {
+    text-align: center;
+    display: block;
+    color: var(--color-primary-dark-text);
+    text-decoration: underline;
+    font-size: 1.4rem;
+}
+
+.bottom-links {
+    color: var(--color-primary-dark);
+}

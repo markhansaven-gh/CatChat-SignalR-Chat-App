@@ -1,0 +1,85 @@
+/* --- 2x2 PROFILE PIC GRID --- */
+.profilepics-toselect-grid {
+    display: grid;
+    /* Force exactly 2 columns */
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    list-style-type: none;
+    padding: 0;
+    margin: 1rem 0;
+    justify-items: center;
+}
+
+.profilepics-toselect-grid li {
+    width: 100%;
+    /* Limit the size of the 2x2 blocks so they don't get massive on desktop */
+    max-width: 8.5rem; 
+}
+
+.profilepics-toselect-grid a {
+    display: block;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profilepics-toselect-grid a:hover {
+    transform: scale(1.1);
+}
+
+.profilepics-toselect-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    /* Inherits your global img theme (borders/shadows) automatically */
+}
+
+/* --- PAGINATION LINK FOOTER --- */
+#image-pages-list-links-footer {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: var(--border-line-size) dotted var(--color-border-dark);
+}
+
+#image-pages-list-links-footer ul {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.8rem;
+    list-style-type: none;
+}
+
+#image-pages-list-links-footer a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--color-primary-gradient-dark);
+    color: var(--color-primary-light-text);
+    border: var(--border-line-size) solid var(--color-border-dark);
+    box-shadow: 0rem 0.2rem 0.5rem rgba(0, 0, 0, 0.2);
+    border-radius: 0.6rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    text-decoration: none;
+    font-size: 1.4rem;
+    transition: all 0.2s ease;
+}
+
+/* Special styling for the current active page */
+#image-pages-list-links-footer a.active {
+    background: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+/* Hover effects */
+#image-pages-list-links-footer a:hover {
+    transform: translateY(-3px);
+    background: var(--color-primary-dark);
+    color: var(--color-secondary-light);
+}
+
+/* Arrow specific tweaks if you want them bolder */
+.nav-arrow {
+    font-weight: bold;
+    font-family: Arial, sans-serif; /* Sometimes symbols look cleaner in a standard font */
+}
