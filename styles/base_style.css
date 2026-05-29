@@ -1,6 +1,6 @@
 * { 
     margin: 0;
-    padding 0:
+    padding: 0;
 }
 
 main { 
@@ -11,5 +11,29 @@ main {
 
 #select-gender-container { 
     display: flex;
+    width: 100dvw;
+}
 
+#form-main-entries-to-enter { 
+    display: flex;
+    width: 100dvw;
+    flex-direction: column;
+}
+
+.form-entry-to-enter { 
+    display: flex;
+    flex-direction: column;
+}
+
+.select-the-best-container { 
+    display: flex;
+    width: 100dvw;
+    flex-direction: column;
+}
+
+#create-button { 
+    display: flex;
+    width: 25dvw;
+    flex-direction: row;
+    align-items: center;
 }
