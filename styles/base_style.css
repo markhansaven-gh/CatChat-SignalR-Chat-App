@@ -1,0 +1,8 @@
+main { 
+    background-color: blue;
+}
+
+#select-gender-container { 
+    display: flex;
+
+}

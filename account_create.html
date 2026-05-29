@@ -9,12 +9,14 @@
 <body>
     <main>
         <form asp-controller="Account" asp-action="RegisterNewAccount" method="POST">
-            <label for="select-gender">I am: 
-                <select id="select-gender" name="gender">
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                </select>
-            </label>
+            <div class="select-gender-container"></div>
+                <label for="select-gender">I am: 
+                    <select id="select-gender" name="gender">
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </label>
+            </div>
             <label for="acc-cre-email">Email:</label>
             <input id="acc-cre-email" type="email" name="loginemail" placeholder="meowmixthethird@gmail.com" required>
             <label for="acc-cre-alias">Username:</label>
