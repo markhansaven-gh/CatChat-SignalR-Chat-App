@@ -1,14 +1,16 @@
 :root {
-    --color-primary-light: hsl(29, 100%, 83%);
-    --color-secondary-light: #ffb08e;
-    --color-tertiary-light: #ffc9a8;
-    --color-primary-light-text: #ffc186;
-    --color-primary-dark: #395e8f;
-    --color-secondary-dark: #1c5d70;
-    --color-tertiary-dark: #106877;
-    --color-primary-dark-text: #092c41;
-    --color-primary-gradient-light: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-light) 75%);
-    --color-primary-gradient-dark: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 75%);
+    --color-primary-light: #FFB415;
+    --color-secondary-light: #FFE8C5;
+    --color-tertiary-light: #ffebc5;
+    --color-primary-light-text: #FFB415;
+    --color-primary-dark: #002378;
+    --color-secondary-dark: #000835;
+    --color-tertiary-dark: #000835;
+    --color-primary-dark-text: #002378;
+    --color-primary-gradient-light: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-light) 50%);
+    --color-primary-gradient-dark: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-secondary-dark) 50%);
+    --color-border-dark: var(--color-primary-dark);
+    --color-border-light: var(--color-primary-light);
 }
 
 
@@ -25,7 +27,7 @@
 
 input {
     color: var(--color-primary-light-text);
-    border: 1px solid black;
+    border: 1px solid var(--color-border-dark);
     border-radius: 1.0rem;
     padding: 0.5rem;
     width: 100%;
@@ -37,7 +39,7 @@ input {
 select {
     background: var(--color-primary-dark);
     color: var(--color-primary-light-text);
-    border: 1px solid black;
+    border: 1px solid var(--color-border-dark);
     border-radius: 0.5rem;
     padding: 0.5rem;
     width: 100%;
@@ -51,21 +53,21 @@ select,
 input, 
 img,
 #my-saying { 
-    box-shadow: 0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.6);
+    box-shadow: 0rem 0.25rem 0.75rem var(--color-primary-gradient-dark)rgba(0, 0, 0, 0.3);
     background: var(--color-primary-gradient-dark);
 }
 
 img {
-    border: 0.2rem solid var(--color-primary-dark);
+    border: 0.2rem solid var(--color-border-dark);
     border-radius: 3rem;
 }
 
 main {
-    background-image:
+    /* background-image:
         linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
         url("../images/Backgrounds/Img_Backgrounds_WaterColorTile_A_Upsc.png");
 
-    background-repeat: repeat;
+    background-repeat: repeat; */
 
     background-color: var(--color-primary-gradient-light);
     width: 100dvw;
@@ -84,10 +86,10 @@ main {
 
 #account-create-window-container {
     margin: 1rem;
-    background: color-mix(in srgb, var(--color-primary-light) 18%, transparent);
+    background: color-mix(in srgb, var(--color-primary-light) 100%, transparent);
     border-radius: 1rem;
     padding: 1.5rem;
-    border: 0.25rem solid var(--color-primary-dark);
+    border: 0.25rem solid var(--color-border-dark);
     box-shadow: 0rem 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
 }
 
@@ -101,7 +103,7 @@ main {
     background: var(--color-primary-dark);
     border-radius: 11rem;
     padding: 0.3rem 1.3rem;
-    border: 1px solid black;
+    border: 1px solid var(--color-border-dark);
 }
 
 .input-container {
@@ -130,7 +132,7 @@ main {
 
 .images-container img {
     border-radius: 4rem;
-    border: 0.25rem solid var(--color-primary-dark);
+    border: 0.25rem solid var(--color-border-dark);
 }
 
 .images-container {
@@ -155,7 +157,7 @@ main {
     background: var(--color-primary-gradient-dark);
     width: 11rem;
     height: 3rem;
-    border: 1px solid black;
+    border: 1px solid var(--color-border-dark);
     border-radius: 25px;
     cursor: pointer;;
 }
@@ -172,7 +174,7 @@ main {
 input, textarea { 
     background: var(--color-primary-dark);
     color: var(--color-primary-light-text);
-    border: 1px solid black;
+    border: 1px solid var(--color-border-dark);
     border-radius: 1.0rem;
     padding: 0.5rem;
     width: 100%;
