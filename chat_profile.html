@@ -4,22 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catchat - Account Login</title>
+    <link rel="stylesheet" href="styles/_styles.css">
+    <link rel="stylesheet" href="styles/styles_chat_profile.css">
 </head>
 <body>
     <main>
-        <img src="images/catprofilepics/Male/Cat_0.png" alt="Cat_0">
-        
-        <h1 id="alias-name">Meowmix III</h1>    
-            <div id="best-animes-container">
-                <div id="added-gender-prefix">Sir</div> Meowmix III's best anime is Dragonball Z.
-                <img src="images/BestAnimes/DBZ.png" alt="Best Anime Pic">
-            </div>
-            <div id="best-foods-container">
-                <img src="images/BestFoods/Tuna.png" alt="Best Food Pic">
-                Meowmix III also happens to enjoy Tuna.
-            </div>
 
-        <a asp-controller="Chat" asp-action="Index">Alrighty</a>
+        <div id="account-create-main-container">
+            <div id="account-create-window-container"> 
+
+
+                
+                <div class="cat-profile-pic-container">
+                    <img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png" alt="Cat_0">
+                    <div class="cat-profile-pic-title-text">Sir Meowmix III</div>
+                </div>
+                
+                <div class="cat-profile-saying-text">
+                    There's more than one way to cook a birdo.
+                </div>
+
+                <a asp-controller="Chat" asp-action="Index">Alrighty</a>
+
+            </div>
+        </div>
+
     </main>
 </body>
 </html>
