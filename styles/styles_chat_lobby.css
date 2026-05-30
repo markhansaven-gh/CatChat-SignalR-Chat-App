@@ -1,9 +1,25 @@
 .chatroom-button-container { 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     width: 100%;
     position: relative;
+}
+
+.chatroom-title-text { 
+    background: var(--color-border-dark);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top:0.2rem;
+    padding-bottom:0.2rem;
+    border-top-left-radius: 0.3rem;
+    border-top-right-radius: 0.3rem;
+    font-weight: bold;
+    border: 0.12rem solid black;
+    color: var(--color-primary-light-text);
+    z-index: 1;
+    margin-bottom: -0.1rem;
 }
 
 .chatroom-button-container a:hover { 
@@ -12,11 +28,12 @@
 }
 
 .chatroom-button-container a img { 
+    z-index: 2;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: fill;
-    border: 0.2rem solid black;
+    border: 0.2rem solid var(--color-border-dark);
     box-sizing:border-box;
     border-radius: 0.7rem;
     filter:brightness(0.55);
@@ -27,14 +44,18 @@
 }
 
 .chat-data-container { 
+    z-index: 3;
     display: flex;
     flex-direction: row;
     justify-content: right;
     position: absolute;
-    top: 78%;
-    left: 87%;
-    transform: translate(-50%, -50%);
-    background: rgb(0, 17, 255);
+    right: 0.6rem;
+    top: 76%;
+    transform: translateY(-50%);
+    background-color: var(--color-border-dark);
+    border: 0.2rem solid black;
+    width: 6rem;
+    border-radius: 0.2rem;
 }
 
 .chat-data-container ul { 
@@ -42,9 +63,34 @@
   flex-direction: row;
   align-items: center;
   justify-content: left;
+  list-style: none;
+  gap:0.3rem;
+}
+
+.chat-data-container ul li { 
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    border-radius:0.2rem;
+    border: 0.15rem solid black;
 }
 
 .amount-allowed-text {
     font-weight: bold;
     color: var(--color-primary-light-text);
+}
+
+.cats-in-room-container { 
+    display: flex;
+  flex-direction: row;
+  justify-content: left;
+  align-items: center;
+  margin-left: 0.4rem;
+}
+
+.cats-in-room-container img { 
+    width: 1rem;
+    height:auto;
+    object-fit: fill;
+    box-sizing: border-box;
 }
