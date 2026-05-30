@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catchat - Select Profile Pic</title>
-    <link rel="stylesheet" href="styles/base_style.css">
+    <link rel="stylesheet" href="styles/_styles.css">
     <link rel="stylesheet" href="styles/styles_selectprofilepic.css">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,7 +16,9 @@
         <div id="account-create-main-container">
             <div id="account-create-window-container"> 
 
-                <div class="logo-container">SELECT PROFILE PIC</div>
+                <div id="select-profile-pic-container">
+                    <div class="logo-container" id="select-profile-pic">SELECT PROFILE PIC</div>
+                </div>
 
                 <ul class="profilepics-toselect-grid">
                     <li><a asp-controller="Account" asp-action="ImageSelect_Image" asp-route-img="1"><img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png" alt="Cat 1"></a></li>

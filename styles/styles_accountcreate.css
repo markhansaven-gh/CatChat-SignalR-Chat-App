@@ -16,17 +16,6 @@
   display: block;
 }
 
-/* Sunken input spacing and text wrapping *.title-label { 
-    font-size: 0.95rem;
-    font-weight: bold;
-}/
-textarea { 
-    text-indent: 0;
-    padding-left: 1rem;
-    font-size: 1.4rem;
-    resize: vertical;
-    letter-spacing: 0rem;
-}
 
 /* Custom raised pill styling specifically for the small gender picker */
 #select-gender {

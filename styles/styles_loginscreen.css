@@ -7,8 +7,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 6rem;
-    background-color: color-mix(in srgb, var(--color-tertiary-light) 35%, transparent);
+    font-size: 5rem;
+    background-color: var(--color-title-background-bubble);
     border-radius: 2rem;
 }
 
@@ -23,4 +23,12 @@
 
 .bottom-links {
     color: var(--color-primary-dark);
+}
+
+#login-button { 
+    margin-top: 1.5rem;
+}
+
+.title-label-on-loginscreen {
+    padding-left: 0.5rem;
 }
