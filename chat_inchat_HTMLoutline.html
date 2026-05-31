@@ -1,0 +1,123 @@
+<html>
+<head>
+	<title>Test Page</title>
+</head>
+<body>
+	<style>
+		* { 
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+			font-size: 1.8rem;
+		}
+	
+		body { 
+			background-color: lightgreen;
+			width: 100dvw;
+			height: 100dvh;
+		}
+	
+		main { 
+			
+		}
+		
+		.window-ignore-this { 
+			width: 100%;
+			height: 100%;
+		}
+		
+		#back-button { 
+			width: 7.5rem;
+			flex-shrink: 0;
+		}
+		
+		#top-bar, #bottom-bar { 
+			height: 8%;
+			background-color: lightblue;
+			display: flex;
+			flex-direction: row;
+			flex-grow: 0;
+			flex-shrink: 0;
+		}
+		
+		#message-input { 
+			flex-grow: 1;
+		}
+		
+		
+		.message-input-buttons { 
+			width: 4.5rem;
+			flex-shrink: 0;
+		}
+		
+		/* Layin gout the messages: */
+		
+		
+		#container { 
+			height: 84%;
+			background-color: lightyellow;
+			overflow-y: auto;
+		}
+		
+		
+		
+		/* MESSAGES */
+		.message-window-bubble { 
+			background-color: lightgreen;
+			padding: 1.5rem;
+		}
+		
+		.message-incoming { 
+			display: flex;
+			flex-direction: row;
+		}
+		
+		.message-profile-pic { 
+			width: 5.5rem;
+			height: 5.5rem;
+			flex-shrink: 0;
+		}
+		
+		
+	</style>
+
+	
+	<main>
+		
+		<div class="window-ignore-this">
+		
+			<div id="top-bar">
+				<input id="back-button" type="button" value="<-">
+			</div>
+			
+			<div id="container">
+			
+			
+				<div class="message-incoming" id="message-1">
+					<img class="message-profile-pic">
+					<div class="message-window-bubble">
+						<div class="message-text">Hello, this is a message. I'm making this message intentionally long so that we can test line spacing expansion.</div>
+					</div>
+				</div>
+				
+				
+			</div>
+			
+			<div id="bottom-bar">
+				<input id="message-input" type="text" placeholder="Type a message...">
+				<button class="message-input-buttons" id="emoji-button">Emo</button>
+				<button class="message-input-buttons" id="send-button">Send</button>
+			</div>
+		
+		</div>
+	
+	</main>
+	
+	
+	
+	<script> 
+		const container = document.getElementById('container');
+		container.scrollTop = container.scrollHeight;
+	</script>
+</body>
+</html>
