@@ -1,19 +1,4 @@
-:root {
-    --color-primary-light: #FFB415;
-    --color-secondary-light: #FFE8C5;
-    --color-tertiary-light: #ff7e15;
-    --color-primary-light-text: #FFB415;
-    --color-primary-dark: #0d328f;
-    --color-secondary-dark: #0b2c80;
-    --color-tertiary-dark: #030f55;
-    --color-primary-dark-text: #002378;
-    --color-primary-gradient-light: linear-gradient(60deg, var(--color-primary-light) 0%, var(--color-secondary-light) 50%);
-    --color-primary-gradient-dark: linear-gradient(60deg, var(--color-primary-dark) 25%, var(--color-secondary-dark) 50%);
-    --color-border-dark: var(--color-tertiary-dark);
-    --color-border-light: var(--color-secondary-light);
-    --border-line-size: 0.2rem;
-    --color-title-background-bubble: color-mix(in srgb, var(--color-tertiary-light) 35%, transparent);
-}
+
 
 * {
     margin: 0;

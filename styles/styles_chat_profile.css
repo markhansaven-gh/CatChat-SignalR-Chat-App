@@ -24,3 +24,18 @@
     font-weight: bold;
 }
 
+
+.cat-profile-saying-text {
+  text-indent: 1.2rem;
+  font-weight: bold;
+  font-size: 1.6rem;
+  border-bottom: 0.2rem dotted black;
+  padding-bottom: 1.4rem;
+}
+
+#alrighty-link { 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
