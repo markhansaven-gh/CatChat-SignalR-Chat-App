@@ -1,0 +1,6 @@
+@Catchat.Server_HostAddress = http://localhost:5189
+
+GET {{Catchat.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
