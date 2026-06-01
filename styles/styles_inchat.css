@@ -33,6 +33,7 @@
 			flex-grow: 1;
 			height: auto;
 			min-height: 0;
+			padding: 0.5rem;
 		}
 
 		#top-bar, #bottom-bar { 
@@ -44,7 +45,15 @@
 		} 
 
 		#top-bar { 
+			border-bottom: 0.15rem solid black;
+			padding: 0.2rem 0;
+		}
 
+		#bottom-bar { 
+			border-top: 0.15rem solid black;
+			padding: 0.2rem 0;
+			gap: 0.2rem;
+  			padding-right: 0.2rem;
 		}
 
                 
@@ -58,24 +67,56 @@
 			border-radius: 1rem;
 			padding-left: 1rem;
 			padding-right: 1rem;
-		} 
+		}
 
 		
-		.message-window-bubble { 
-			background-color: var(--color-secondary-dark);
-			padding: 0.5rem;
+		.message-window-bubble-outgoing { 
+			border-bottom-right-radius: 1rem;
+			border-top-left-radius: 1rem;
+			border-bottom-left-radius: 0.25rem;
+
+			background-color: var(--color-primary-dark);
+
+			margin-right: 0.05rem;
+		}
+
+		.message-window-bubble-incoming { 
 			border-bottom-left-radius: 1rem;
 			border-top-right-radius: 1rem;
 			border-bottom-right-radius: 0.25rem;
-			border: 0.2rem solid black;
-			margin-right: 0.2rem;
+			
+			background-color: var(--color-secondary-dark);
+
+			margin-left: 0.05rem;
 		}
-		
-		.message-incoming { 
+
+		.message-window-bubble { 
+			
+			padding: 0.5rem;
+			border: 0.2rem solid black;
+		}
+
+		.message-base-styling { 
 			display: flex;
-			flex-direction: row;
 			color: var(--color-primary-light);
 			margin: 0.1rem 0rem;
+		}
+
+		.message-incoming { 
+			flex-direction: row;
+		}
+
+		.message-outgoing { 
+			flex-direction: row-reverse;
+		}
+
+		.message-moderator .message-profile-pic { 
+			display: none;
+		}
+
+		.message-moderator .message-window-bubble { 
+			border-radius: 0;
+			filter: grayscale(100%);
 		}
 		
 		.message-profile-pic { 
@@ -84,7 +125,7 @@
 			width: 3.5rem;
 			height: 3.5rem;
 			border: 0.2rem solid black;
-			background-image: url("../images/catprofilepics/Male/Img_CatProfPics_Male_1.png");
+			/* background-image: url("../images/catprofilepics/Male/Img_CatProfPics_Male_1.png"); */
 			background-size: cover;
 			border-radius: 1rem;
 		} 
@@ -110,6 +151,10 @@
 			background-repeat: no-repeat;
 		}
 
+		#back-button:hover { 
+			filter: brightness(1.2);
+		}
+
 		#send-button { 
 			background-image: url('../images/InChat/svg_inchat_send.svg');
 			background-size: 75%;
@@ -117,11 +162,19 @@
 			background-repeat: no-repeat;
 		}
 
+		#send-button:hover { 
+			filter: brightness(1.2);
+		}
+
 		#emoji-button { 
 			background-image: url('../images/InChat/svg_inchat_emojibutton.svg');
 			background-size: 90%;
 			background-position: center;
 			background-repeat: no-repeat;
+		}
+
+		#emoji-button:hover {
+			filter: brightness(1.2);
 		}
 
 
