@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - Select Profile Pic</title>
+    <link rel="stylesheet" href="styles/__styles_colors.css">
+    <link rel="stylesheet" href="styles/_styles.css">
+    <link rel="stylesheet" href="styles/styles_selectprofilepic.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div id="account-create-main-container">
+            <div id="account-create-window-container"> 
+
+                <div id="select-profile-pic-container">
+                    <div class="logo-container" id="select-profile-pic">SELECT PROFILE PIC</div>
+                </div>
+
+                <ul class="profilepics-toselect-grid">
+                    <li><a asp-controller="Account" asp-action="ImageSelect_Image" asp-route-img="1"><img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png" alt="Cat 1"></a></li>
+                    <li><a asp-controller="Account" asp-action="ImageSelect_Image" asp-route-img="2"><img src="images/catprofilepics/Male/Img_CatProfPics_Male_2.png" alt="Cat 2"></a></li>
+                    <li><a asp-controller="Account" asp-action="ImageSelect_Image" asp-route-img="3"><img src="images/catprofilepics/Male/Img_CatProfPics_Male_3.png" alt="Cat 3"></a></li>
+                    <li><a asp-controller="Account" asp-action="ImageSelect_Image" asp-route-img="4"><img src="images/catprofilepics/Male/Img_CatProfPics_Male_4.png" alt="Cat 4"></a></li>
+                </ul>
+
+                <div id="image-pages-list-links-footer">
+                    <ul>
+                        <li><a asp-controller="Account" asp-action="ImageSelect_Page" asp-route-page="0" class="nav-arrow">&lt;</a></li>
+                        <li><a asp-controller="Account" asp-action="ImageSelect_Page" asp-route-page="1" class="active">1</a></li>
+                        <li><a asp-controller="Account" asp-action="ImageSelect_Page" asp-route-page="2">2</a></li>
+                        <li><a asp-controller="Account" asp-action="ImageSelect_Page" asp-route-page="3">3</a></li>
+                        <li><a asp-controller="Account" asp-action="ImageSelect_Page" asp-route-page="2" class="nav-arrow">&gt;</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>

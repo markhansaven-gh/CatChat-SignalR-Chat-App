@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - Account Login</title>
+    <link rel="stylesheet" href="styles/__styles_colors.css">
+    <link rel="stylesheet" href="styles/_styles.css">
+    <link rel="stylesheet" href="styles/styles_loginscreen.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Sunshiney&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <div id="account-create-main-container">
+            <div id="account-create-window-container"> 
+
+                <div id="logo-container">Catchat</div>
+
+                <form asp-controller="Account" asp-action="Login" method="POST" class="login-form">
+                    
+                    <div class="input-container">
+                        <label class="title-label title-label-on-loginscreen"  for="acc-log-loginalias">My Alias:</label>
+                        <input id="acc-log-loginalias" type="text" name="loginalias" placeholder="Meowmix III" required>
+                    </div>
+
+                    <div class="input-container">
+                        <label class="title-label title-label-on-loginscreen" for="acc-log-password">Password:</label>
+                        <input id="acc-log-password" type="password" name="password" placeholder="••••••••" required>
+                    </div>
+
+                    <input id="login-button" type="submit" value="Login">
+                </form>
+
+                <a asp-controller="Account" asp-action="RegisterNewAccount" class="bottom-links">Create new account.</a>
+                <a asp-controller="Account" asp-action="ForgotPassword" class="bottom-links">I forgot my password!</a>
+
+            </div>
+        </div>
+    </main>
+</body>
+</html>
+
+<!-- TODO: -->
+<!-- AccountController -> RegisterNewAccount() -->
+<!-- AccountController -> ForgotPassword() -->

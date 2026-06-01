@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catchat - In Chat</title>
+	<link rel="stylesheet" href="styles/__styles_colors.css">
+    <link rel="stylesheet" href="styles/styles_inchat.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Oregano:ital@0;1&family=Sunshiney&display=swap" rel="stylesheet">
+</head>
+<body>
+
+	<main>
+		
+        <div id="account-create-window-container">
+
+
+			<div id="top-bar">
+				<input id="back-button" class="basic-button-styling" type="button">
+				<div id="top-bar-in-room-text">In Room:</div>
+				<div id="top-bar-in-room-profile-images-container">
+					<a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Male/Img_CatProfPics_Male_1.png"></a>
+					<a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_5.png"></a>
+					<a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_1.png"></a>
+					<a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_7.png"></a>
+				</div>
+			</div>
+			
+
+			<div id="container">
+			
+			
+				<div class="message-base-styling message-incoming" id="message-1">
+					<a href="#"><img class="message-profile-pic" src="../images/catprofilepics/Male/Img_CatProfPics_Male_1.png"></a>
+					<div class="message-window-bubble message-window-bubble-incoming">
+						<div class="message-text">Hello, this is a message. I'm making this message intentionally long so that we can test line spacing expansion.</div>
+					</div>
+				</div>
+
+				<div class="message-base-styling message-outgoing" id="message-2">
+					<img class="message-profile-pic" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_5.png">
+					<div class="message-window-bubble message-window-bubble-outgoing">
+						<div class="message-text">Hallo this is the other cat</div>
+					</div>
+				</div>
+
+				<div class="message-base-styling message-moderator" id="message-3">
+					<img class="message-profile-pic">
+					<div class="message-window-bubble message-window-bubble-incoming">
+						<div class="message-text">Space Kitty has entered the chat.</div>
+					</div>
+				</div>
+
+				<div class="message-base-styling message-outgoing" id="message-4">
+					<img class="message-profile-pic" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_1.png">
+					<div class="message-window-bubble message-window-bubble-outgoing">
+						<div class="message-text">Here is a much longer message to show that you can send much much longer messages as well!</div>
+					</div>
+				</div>
+
+				<div class="message-base-styling message-outgoing" id="message-5">
+					<img class="message-profile-pic" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_7.png">
+					<div class="message-window-bubble message-window-bubble-outgoing">
+						<div class="message-text">...and here is an even longer message and this will be testing out just how long we can really go when we're writing messages. Long long long this one should be much longer than the others!</div>
+					</div>
+				</div>
+
+				<div class="message-base-styling message-moderator" id="message-6">
+					<img class="message-profile-pic">
+					<div class="message-window-bubble message-window-bubble-incoming">
+						<div class="message-text">This moderator message should get bigger enough and all that.</div>
+					</div>
+				</div>
+				
+				
+			</div>
+			
+
+			<div id="bottom-bar">
+				<input id="message-input" type="text" placeholder="Type a message...">
+				<button class="message-input-buttons basic-button-styling" id="emoji-button">Emo</button>
+				<button class="message-input-buttons basic-button-styling" id="send-button">Send</button>
+			</div>
+		
+
+        </div>
+	
+	</main>
+	
+
+</body>
+</html>
+
+
+<!-- Chat -> LeaveChatroom()    -->
+<!-- Chat -> SendMessage()      -->
