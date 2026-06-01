@@ -4,30 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catchat - In Chat</title>
-    <link rel="stylesheet" href="styles/_styles.css">
+	<link rel="stylesheet" href="styles/__styles_colors.css">
+    <link rel="stylesheet" href="styles/styles_inchat.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Oregano:ital@0;1&family=Sunshiney&display=swap" rel="stylesheet">
 </head>
 <body>
-    <main>
-        <div id="header-area">
-            <a asp-controller="Chat" asp-action="LeaveChatRoom">Leave Chatroom</a>
+
+	<main>
+		
+        <div id="account-create-window-container">
+
+
+			<div id="top-bar">
+				<input id="back-button" class="basic-button-styling" type="button">
+			</div>
+			
+
+			<div id="container">
+			
+			
+				<div id="message-incoming" id="message-1">
+					<img class="message-profile-pic">
+					<div class="message-window-bubble">
+						<div class="message-text">Hello, this is a message. I'm making this message intentionally long so that we can test line spacing expansion.</div>
+					</div>
+				</div>
+
+				<div id="message-incoming" id="message-1">
+					<img class="message-profile-pic">
+					<div class="message-window-bubble">
+						<div class="message-text">Hallo this is the other cat</div>
+					</div>
+				</div>
+				
+				
+			</div>
+			
+
+			<div id="bottom-bar">
+				<input id="message-input" type="text" placeholder="Type a message...">
+				<button class="message-input-buttons basic-button-styling" id="emoji-button">Emo</button>
+				<button class="message-input-buttons basic-button-styling" id="send-button">Send</button>
+			</div>
+		
+
         </div>
-        <!-- Texts: -->
-        <div id="main-text-area">
-            <div id="main-text-box">
-                <div class="user-message-container">
-                    <div class="user-message-profile-pic"><img src="images/catprofilepics/Male/Cat_0.png"></div>
-                    <div class="user-message">Hi there how are you doing today?</div>
-                </div>
-                <div class="user-message-container">
-                    <div class="user-message-profile-pic"><img src="images/catprofilepics/Male/Cat_0.png"></div>
-                    <div class="user-message">Hi there how are you doing today?</div>
-                </div>
-            </div>
-        </div>
-        <!-- Input box: -->
-        <input type="text" id="text-input-area">
-        <input asp-controller="Chat" asp-action="SendMessage" type="submit">
-    </main>
+	
+	</main>
+	
+
 </body>
 </html>
 

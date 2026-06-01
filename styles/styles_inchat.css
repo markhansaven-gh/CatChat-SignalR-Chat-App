@@ -1,0 +1,129 @@
+		* { 
+			padding: 0;
+			margin: 0;
+			box-sizing: border-box;
+			font-size: 1.15rem;
+			font-family: "Caveat Brush", cursive;
+  			font-weight: 400;
+  			font-style: normal;
+		}
+	
+		main { 
+			height: 100%;
+			width: 100%;
+		}
+
+		body { 
+			background-color: lightgreen;
+			width: 100dvw;
+			height: 100dvh;
+			overflow: hidden;
+		}
+	
+        #account-create-window-container {
+			display: flex;
+			flex-direction: column;
+			height: 100%;
+			width: 100%;
+        }
+
+		#container { 
+			background-color: var(--color-primary-light);
+			overflow-y: auto;
+			flex-grow: 1;
+			height: auto;
+			min-height: 0;
+		}
+
+		#top-bar, #bottom-bar { 
+			display: flex;
+			flex-direction: row;
+			flex-grow: 0;
+			flex-shrink: 0;
+			background-color: var(--color-primary-dark);
+		} 
+
+		#top-bar { 
+
+		}
+
+                
+		#back-button { 
+			flex-shrink: 0;
+		} 
+		 
+		#message-input { 
+			flex-grow: 1;
+			min-width: 0;
+			border-radius: 1rem;
+			padding-left: 1rem;
+			padding-right: 1rem;
+		} 
+
+		
+		.message-window-bubble { 
+			background-color: var(--color-secondary-dark);
+			padding: 0.5rem;
+			border-bottom-left-radius: 1rem;
+			border-top-right-radius: 1rem;
+			border-bottom-right-radius: 0.25rem;
+			border: 0.2rem solid black;
+			margin-right: 0.2rem;
+		}
+		
+		.message-incoming { 
+			display: flex;
+			flex-direction: row;
+			color: var(--color-primary-light);
+			margin: 0.1rem 0rem;
+		}
+		
+		.message-profile-pic { 
+			background: black;
+			flex-shrink: 0;
+			width: 3.5rem;
+			height: 3.5rem;
+			border: 0.2rem solid black;
+			background-image: url("../images/catprofilepics/Male/Img_CatProfPics_Male_1.png");
+			background-size: cover;
+			border-radius: 1rem;
+		} 
+
+		.basic-button-styling { 
+			background-color: var(--color-primary-light);
+			border: 1px solid black;
+			border-radius: 0.35rem;
+			cursor: pointer;
+			color: transparent;
+		}
+
+		.message-input-buttons { 
+			flex-shrink: 0;
+		}
+
+		#back-button { 
+			margin-left: 0.5rem;
+			width: 2rem;
+			background-image: url('../images/InChat/svg_inchat_leave.svg');
+			background-size: 45%;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+		#send-button { 
+			background-image: url('../images/InChat/svg_inchat_send.svg');
+			background-size: 75%;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+		#emoji-button { 
+			background-image: url('../images/InChat/svg_inchat_emojibutton.svg');
+			background-size: 90%;
+			background-position: center;
+			background-repeat: no-repeat;
+		}
+
+
+
+		 
