@@ -14,18 +14,24 @@
         <div id="account-create-main-container">
             <div id="account-create-window-container"> 
 
-
                 
-                <div class="cat-profile-pic-container">
-                    <img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png" alt="Cat_0">
-                    <div class="cat-profile-pic-title-text">Sir Meowmix III</div>
+                <div class="pic-container">
+                    <img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png">
+                    <h1>Sir Meowmix III</h1>
                 </div>
                 
                 <div class="cat-profile-saying-text">
                     "There's more than one way to cook a birdo."
                 </div>
 
-                <a id="alrighty-link" asp-controller="Chat" asp-action="Index">Alrighty</a>
+                <h1 class="favorite-food-text">My favorite food is...</h1>
+
+                <div class="pic-container best-foods-pic-container">
+                    <img src="images/BestFoods/Img_CatFoodPics_3_Bird.png">
+                    <h1>The Noble Blue Bird</h1>
+                </div>
+
+                <button id="alrighty-button" asp-controller="Chat" asp-action="Index">Alrighty</button>
 
             </div>
         </div>
