@@ -4,10 +4,8 @@ using TypeGen.Core.TypeAnnotations;
 
 namespace CatChat.Server.Models { 
 
-	[ExportTsEnum]
     public enum GenderSelect { Male, Female }
 
-	[ExportTsClass]
 	public class Profile { 
 		
 		[Key]

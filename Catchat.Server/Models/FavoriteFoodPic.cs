@@ -5,7 +5,6 @@ using TypeGen.Core.TypeAnnotations;
 namespace CatChat.Server.Models
 {
     
-	[ExportTsClass]
     public class FavoriteFoodPic { 
 	
 		[Key]
