@@ -45,32 +45,6 @@ namespace Catchat.Server.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ChatMessages");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("f1111111-1111-1111-1111-111111111111"),
-                            ChatRoomId = new Guid("11111111-1111-1111-1111-111111111111"),
-                            DateTimeSent = new DateTime(2026, 6, 2, 0, 0, 0, 0, DateTimeKind.Utc),
-                            Message = "It's dark in here, but the blankets are incredibly soft.",
-                            ProfileId = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa")
-                        },
-                        new
-                        {
-                            Id = new Guid("f2222222-2222-2222-2222-222222222222"),
-                            ChatRoomId = new Guid("11111111-1111-1111-1111-111111111111"),
-                            DateTimeSent = new DateTime(2026, 6, 2, 0, 1, 0, 0, DateTimeKind.Utc),
-                            Message = "Move over, you are hogging the best spot!",
-                            ProfileId = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb")
-                        },
-                        new
-                        {
-                            Id = new Guid("f3333333-3333-3333-3333-333333333333"),
-                            ChatRoomId = new Guid("22222222-2222-2222-2222-222222222222"),
-                            DateTimeSent = new DateTime(2026, 6, 2, 0, 2, 0, 0, DateTimeKind.Utc),
-                            Message = "Has anyone tried the new cardboard flavor? It's amazing.",
-                            ProfileId = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc")
-                        });
                 });
 
             modelBuilder.Entity("CatChat.Server.Models.ChatRoom", b =>
@@ -79,13 +53,15 @@ namespace Catchat.Server.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ChatRoomLobbyPicId")
-                        .HasColumnType("int");
-
                     b.Property<int>("MaxCatsAllowed")
                         .HasColumnType("int");
 
                     b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("PNGFilePath")
                         .IsRequired()
                         .HasMaxLength(255)
                         .HasColumnType("nvarchar(255)");
@@ -98,16 +74,16 @@ namespace Catchat.Server.Data.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            ChatRoomLobbyPicId = 1,
-                            MaxCatsAllowed = 5,
-                            Name = "The Closet"
+                            MaxCatsAllowed = 2,
+                            Name = "The Closet",
+                            PNGFilePath = "img_chatrooms_thecloset.png"
                         },
                         new
                         {
                             Id = new Guid("22222222-2222-2222-2222-222222222222"),
-                            ChatRoomLobbyPicId = 2,
-                            MaxCatsAllowed = 12,
-                            Name = "The Scratchpad"
+                            MaxCatsAllowed = 5,
+                            Name = "The Scratching Post",
+                            PNGFilePath = "img_chatrooms_thescratchingpost.png"
                         });
                 });
 
@@ -130,32 +106,6 @@ namespace Catchat.Server.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("ChatRoomLobbyPics");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = 1,
-                            Index = 0,
-                            Name = "Closet Background"
-                        },
-                        new
-                        {
-                            Id = 2,
-                            Index = 1,
-                            Name = "Scratchpad Background"
-                        },
-                        new
-                        {
-                            Id = 3,
-                            Index = 2,
-                            Name = "Lobby Background 3"
-                        },
-                        new
-                        {
-                            Id = 4,
-                            Index = 3,
-                            Name = "Lobby Background 4"
-                        });
                 });
 
             modelBuilder.Entity("CatChat.Server.Models.FavoriteFoodPic", b =>
@@ -166,8 +116,20 @@ namespace Catchat.Server.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("Index")
-                        .HasColumnType("int");
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("PNGFilePath")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.HasKey("Id");
 
@@ -177,17 +139,44 @@ namespace Catchat.Server.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Index = 0
+                            Description = "Just a handful of dry cat food for you.",
+                            Name = "Dry Cat Food",
+                            PNGFilePath = "Img_CatFoodPics_1_DryCatFood.png"
                         },
                         new
                         {
                             Id = 2,
-                            Index = 1
+                            Description = "The noble squirrel.",
+                            Name = "Squirrel",
+                            PNGFilePath = "Img_CatFoodPics_2_Squirrel.png"
                         },
                         new
                         {
                             Id = 3,
-                            Index = 2
+                            Description = "This cat likes to eat birds.",
+                            Name = "Bird",
+                            PNGFilePath = "Img_CatFoodPics_3_Bird.png"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "A can of tuna.",
+                            Name = "Tuna",
+                            PNGFilePath = "Img_CatFoodPics_4_Tuna.png"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Brand name premium Nya Mix.",
+                            Name = "Nya Mix",
+                            PNGFilePath = "Img_CatFoodPics_5_NyaMix.png"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Crafty lil' fellers aren't they?",
+                            Name = "Field Mouse",
+                            PNGFilePath = "Img_CatFoodPics_6_FieldMouse.png"
                         });
                 });
 
@@ -224,38 +213,6 @@ namespace Catchat.Server.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Profiles");
-
-                    b.HasData(
-                        new
-                        {
-                            Id = new Guid("aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"),
-                            Email = "meowtholomew@catchat.com",
-                            FavoriteFoodId = 1,
-                            Gender = 0,
-                            LoginAlias = "Meowtholomew III",
-                            LoginPassword = "SecurePassword1!",
-                            ProfilePicId = 1
-                        },
-                        new
-                        {
-                            Id = new Guid("bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb"),
-                            Email = "goldsworth@catchat.com",
-                            FavoriteFoodId = 2,
-                            Gender = 1,
-                            LoginAlias = "Goldsworth",
-                            LoginPassword = "SecurePassword2!",
-                            ProfilePicId = 3
-                        },
-                        new
-                        {
-                            Id = new Guid("cccccccc-cccc-cccc-cccc-cccccccccccc"),
-                            Email = "jalapeno@catchat.com",
-                            FavoriteFoodId = 3,
-                            Gender = 0,
-                            LoginAlias = "Jalapeno",
-                            LoginPassword = "SecurePassword3!",
-                            ProfilePicId = 2
-                        });
                 });
 
             modelBuilder.Entity("CatChat.Server.Models.ProfilePic", b =>
@@ -269,8 +226,10 @@ namespace Catchat.Server.Data.Migrations
                     b.Property<int>("Gender")
                         .HasColumnType("int");
 
-                    b.Property<int>("Index")
-                        .HasColumnType("int");
+                    b.Property<string>("PNGFilePath")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
 
                     b.HasKey("Id");
 
@@ -281,25 +240,85 @@ namespace Catchat.Server.Data.Migrations
                         {
                             Id = 1,
                             Gender = 0,
-                            Index = 0
+                            PNGFilePath = "Img_CatProfPics_Male_1.png"
                         },
                         new
                         {
                             Id = 2,
                             Gender = 0,
-                            Index = 1
+                            PNGFilePath = "Img_CatProfPics_Male_2.png"
                         },
                         new
                         {
                             Id = 3,
-                            Gender = 1,
-                            Index = 0
+                            Gender = 0,
+                            PNGFilePath = "Img_CatProfPics_Male_3.png"
                         },
                         new
                         {
                             Id = 4,
+                            Gender = 0,
+                            PNGFilePath = "Img_CatProfPics_Male_4.png"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Gender = 0,
+                            PNGFilePath = "Img_CatProfPics_Male_5.png"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Gender = 0,
+                            PNGFilePath = "Img_CatProfPics_Male_6.png"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Gender = 0,
+                            PNGFilePath = "Img_CatProfPics_Male_7.png"
+                        },
+                        new
+                        {
+                            Id = 8,
                             Gender = 1,
-                            Index = 1
+                            PNGFilePath = "Img_CatProfPics_Fem_1.png"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Gender = 1,
+                            PNGFilePath = "Img_CatProfPics_Fem_2.png"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Gender = 1,
+                            PNGFilePath = "Img_CatProfPics_Fem_3.png"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Gender = 1,
+                            PNGFilePath = "Img_CatProfPics_Fem_4.png"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Gender = 1,
+                            PNGFilePath = "Img_CatProfPics_Fem_5.png"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Gender = 1,
+                            PNGFilePath = "Img_CatProfPics_Fem_6.png"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Gender = 1,
+                            PNGFilePath = "Img_CatProfPics_Fem_7.png"
                         });
                 });
 #pragma warning restore 612, 618

@@ -13,7 +13,8 @@ namespace CatChat.Server.Models {
 		[MaxLength(255)]
 		public string Name { get; set; } = String.Empty;
 		
-		public int ChatRoomLobbyPicId { get; set; } 			// Relational Key
+		[Required, MaxLength(255)]
+		public string PNGFilePath { get; set; } = String.Empty;			// Relational Key
 		public int MaxCatsAllowed { get; set; }
 		
 	}

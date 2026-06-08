@@ -10,7 +10,9 @@ namespace CatChat.Server.Models
 		[Key]
 		public int Id { get; set; }	// Primary Key
         public GenderSelect Gender { get; set; } = GenderSelect.Male;
-		public int Index { get; set; }
+		
+		[Required, MaxLength(255)]
+		public string PNGFilePath { get; set; } = String.Empty;
 	
 	}
 

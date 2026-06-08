@@ -28,29 +28,37 @@ namespace CatChat.Server.Controllers
         public async Task<IActionResult> Create([FromBody] ProfileDTO profileCreateDTO)
         {
             
+            Console.WriteLine($"{profileCreateDTO.Email} -> {profileCreateDTO.FavoriteFoodId}");
+
             Profile newProfile = new Profile();
 
             newProfile.Id               = Guid.NewGuid();
             newProfile.Email            = profileCreateDTO.Email;
             newProfile.LoginAlias       = profileCreateDTO.LoginAlias;
-            newProfile.LoginPassword    = _passwordService.HashPassword(profileCreateDTO, profileCreateDTO.LoginPasswordStr);
             newProfile.Gender           = profileCreateDTO.Gender;
             newProfile.ProfilePicId     = profileCreateDTO.ProfilePicId;
+            newProfile.FavoriteFoodId   = profileCreateDTO.FavoriteFoodId;
+
+            // Hash that password string:
+            newProfile.LoginPassword    = _passwordService.HashPassword(newProfile, profileCreateDTO.LoginPasswordStr);
 
             await _context.Profiles.AddAsync(newProfile);
 
             await _context.SaveChangesAsync();
 
             ProfileResponseDTO profileResponseDTO = new ProfileResponseDTO() { 
-                Email = newProfile.Email,
-                LoginAlias = newProfile.LoginAlias,
-                Gender = newProfile.Gender,
-                ProfilePicId = newProfile.ProfilePicId
+                Email               = newProfile.Email,
+                LoginAlias          = newProfile.LoginAlias,
+                Gender              = newProfile.Gender,
+                ProfilePicId        = newProfile.ProfilePicId,
+                FavoriteFoodId      = newProfile.FavoriteFoodId
             };
 
             return Ok(profileResponseDTO);
 
         }
+
+ 
 
         // Read One
         [HttpGet("{id}")]
@@ -111,10 +119,12 @@ namespace CatChat.Server.Controllers
 
             profileToChange.Email           = profUpdatedDTO.Email;
             profileToChange.LoginAlias      = profUpdatedDTO.LoginAlias;
-            profileToChange.LoginPassword   = _passwordService.HashPassword(profUpdatedDTO, profUpdatedDTO.LoginPasswordStr);
             profileToChange.Gender          = profUpdatedDTO.Gender;
             profileToChange.ProfilePicId    = profUpdatedDTO.ProfilePicId;
         
+            // Then password if necessary:
+            profileToChange.LoginPassword   = _passwordService.HashPassword(profileToChange, profUpdatedDTO.LoginPasswordStr);
+
             await _context.SaveChangesAsync();
 
             ProfileResponseDTO profileResponseDTO = new ProfileResponseDTO()

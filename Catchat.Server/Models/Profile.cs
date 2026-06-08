@@ -27,6 +27,10 @@ namespace CatChat.Server.Models {
 		
 		public int ProfilePicId { get; set; } 				// Relational Key
 		public int FavoriteFoodId { get; set; } 			// Relational Key
+
+		[Required]
+		[MaxLength(255)]
+		public string Saying { get; set; } = String.Empty;
 		
 	}
 	
