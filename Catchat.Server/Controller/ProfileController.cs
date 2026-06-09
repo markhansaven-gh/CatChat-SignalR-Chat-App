@@ -38,6 +38,7 @@ namespace CatChat.Server.Controllers
             newProfile.Gender           = profileCreateDTO.Gender;
             newProfile.ProfilePicId     = profileCreateDTO.ProfilePicId;
             newProfile.FavoriteFoodId   = profileCreateDTO.FavoriteFoodId;
+            newProfile.Saying           = profileCreateDTO.Saying;
 
             // Hash that password string:
             newProfile.LoginPassword    = _passwordService.HashPassword(newProfile, profileCreateDTO.LoginPasswordStr);
@@ -51,7 +52,8 @@ namespace CatChat.Server.Controllers
                 LoginAlias          = newProfile.LoginAlias,
                 Gender              = newProfile.Gender,
                 ProfilePicId        = newProfile.ProfilePicId,
-                FavoriteFoodId      = newProfile.FavoriteFoodId
+                FavoriteFoodId      = newProfile.FavoriteFoodId,
+                Saying              = newProfile.Saying
             };
 
             return Ok(profileResponseDTO);

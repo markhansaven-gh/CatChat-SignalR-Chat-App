@@ -210,6 +210,11 @@ namespace Catchat.Server.Data.Migrations
                     b.Property<int>("ProfilePicId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Saying")
+                        .IsRequired()
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
                     b.HasKey("Id");
 
                     b.ToTable("Profiles");

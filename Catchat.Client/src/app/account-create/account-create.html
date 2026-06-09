@@ -1,0 +1,79 @@
+
+<main>
+  <div id="account-create-main-container">
+    <div id="account-create-window-container"> 
+
+      <!-- So wnow that we've imported forms modle and ng form we can use this here, but 
+        where it takes a little bit of getting used to is that we have to remember 
+        that we imported the ngForm module in account-create.ts -->
+      <form #accountForm="ngForm" (ngSubmit)="onAccountCreate(accountForm)">
+
+        <div class="input-container" id="select-gender-container">
+          <label class="title-label" for="select-gender">I am:
+                                                <!-- I don't udnerstand ngModel="0" here? -->
+            <select id="select-gender" name="Gender" ngModel="0">
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="form-main-entries-to-enter">
+          <div class="input-container">
+            <label class="title-label" for="acc-cre-email">Email:</label>
+            <input id="acc-cre-email" type="email" name="Email" placeholder="meowmixthethird@gmail.com" ngModel />
+          </div>
+          <div class="input-container">
+            <label class="title-label" for="acc-cre-alias">Alias:</label>
+            <input id="acc-cre-alias" type="text" name="LoginAlias" placeholder="Meowmix III" ngModel />
+          </div>
+          <div class="input-container">
+            <label class="title-label" for="acc-cre-password">Password:</label>
+            <input id="acc-cre-password" type="password" name="LoginPasswordStr" placeholder="••••••••" ngModel />
+          </div>
+          <div class="input-container">
+            <label class="title-label" for="acc-cre-password_retyped">Retype Password:</label>
+            <input id="acc-cre-password_retyped" type="password" name="loginpassword_retyped" placeholder="••••••••" ngModel />
+          </div>
+        </div>
+
+        <div class="images-container">
+          <img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png" alt="Profile Pic">
+        </div>
+        <div class="buttons-container" id="select-profile-pic-button-container">
+                                                                        <!-- I'm supposing that onSelectProfilePic will be used later... -->
+          <button type="button" class="buttons" id="select-profile-pic-button" (click)="onSelectProfilePic()">Select Profile Pic</button>
+        </div>
+
+        <div class="images-container">
+          <img [src]="'images/BestFoods/' + selectedFood.pngFilePath" [alt]="selectedFood.name">
+        </div>
+        <div class="select-the-best-container">
+          <label class="title-label" for="select-best-food">My favorite food is:
+
+                                                          <!-- I'm confused at htis part, this owuld require some practice would it not 
+                                                              to get right? -->
+            <select id="select-best-food" name="bestFood" [ngModel]="selectedFood.id" (change)="onFoodChange($event)">
+              @for (food of favoriteFoods; track food.id) {
+                <option [value]="food.id">{{ food.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <div class="input-container">
+          <label class="title-label" for="my-saying">Your saying:</label>
+          <textarea id="my-saying" name="mySaying" rows="4" maxlength="85" spellcheck="false" ngModel>Input your saying here.</textarea>
+        </div>
+
+        <div class="buttons-container" id="create-button-container">
+                                                                <!-- Except this input does'nt have an ngModel interesting...
+                                                                  The submit type doens't need an ngModule or something
+                                                                    perhaps because ti's part of ngForm technically or....? -->
+            <input class="buttons" id="create-button" type="submit" value="Create">
+        </div>
+      </form>
+
+    </div>
+  </div>
+</main>

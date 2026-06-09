@@ -13,6 +13,8 @@ namespace CatChat.Server.DTOs
 
         public int FavoriteFoodId { get; set; }
 
+        public string Saying { get; set; } = String.Empty;
+
     }
 
 }

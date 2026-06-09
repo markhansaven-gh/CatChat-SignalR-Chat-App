@@ -14,6 +14,8 @@ namespace CatChat.Server.DTOs
 
         public int FavoriteFoodId { get; set; } // Foreign Key
 
+        public string Saying { get; set; } = String.Empty;
+
     }
 
 }

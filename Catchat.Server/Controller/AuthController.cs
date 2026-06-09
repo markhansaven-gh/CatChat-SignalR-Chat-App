@@ -56,5 +56,8 @@ namespace CatChat.Server.Controllers
 
             return Ok(loginResponseDTO);
         }
+
+
+        
     }
 }

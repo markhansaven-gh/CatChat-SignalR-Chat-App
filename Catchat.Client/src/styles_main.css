@@ -1,0 +1,103 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: "Caveat Brush", cursive;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 1.2rem;
+    color: var(--color-primary-dark-text);
+    letter-spacing: 0.06rem;
+}
+
+main {
+    background: color-mix(in srgb, var(--color-primary-dark) 100%, transparent);
+    width: 100%;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+input, 
+textarea {
+    background: var(--color-primary-dark); 
+    color: var(--color-primary-light-text);
+    border: var(--border-line-size) solid var(--color-border-dark);
+    border-radius: 1.0rem;
+    padding: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    box-shadow: 
+        inset 0.15rem 0.2rem 0.4rem rgba(0, 0, 0, 0.3), 
+        inset -0.1rem -0.1rem 0.2rem rgba(255, 255, 255, 0.07);
+}
+
+input[type="submit"], 
+.buttons,
+select {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    text-indent: 0;
+    font-size: 1.5rem;
+    padding: 0.6rem 1rem;
+    border: var(--border-line-size) solid var(--color-border-dark);
+    border-radius: 25px;
+    height: 3.6rem;
+    box-sizing: border-box;
+
+    background: var(--color-primary-gradient-dark);
+    color: var(--color-primary-light-text);
+    box-shadow: 0rem 0.25rem 0.75rem rgba(0, 0, 0, 0.4);
+    
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+select {
+    width: 100%;
+    margin-top: 0.2rem;
+    border-radius: 1.0rem; 
+    padding-top: 0;       
+    padding-bottom: 0;    
+    height: 3rem;         
+    line-height: 3rem;    
+}
+
+input[type="submit"]:active, 
+.buttons:active,
+select:active {
+    transform: translateY(2px);
+    box-shadow: 0rem 0.1rem 0.3rem rgba(0, 0, 0, 0.4); 
+}
+
+#account-create-main-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 450px; 
+}
+
+#account-create-window-container {
+    margin: 1rem;
+    background: color-mix(in srgb, var(--color-primary-light) 80%, transparent);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: var(--border-line-size) solid var(--color-border-dark);
+    box-shadow: 0rem 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.logo-container {
+    text-align: center;
+    font-size: 1.8rem;
+    padding: 1rem 0rem;
+    color: var(--color-primary-dark-text);
+}

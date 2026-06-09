@@ -1,0 +1,120 @@
+/* ==========================================================================
+   Chatroom Button Container Layout
+   ========================================================================== */
+.chatroom-button-container { 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    position: relative;
+}
+
+/* ==========================================================================
+   Chatroom Header Title
+   ========================================================================== */
+.chatroom-title-text { 
+    background: var(--color-border-dark);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    border-top-left-radius: 0.3rem;
+    border-top-right-radius: 0.3rem;
+    font-weight: bold;
+    border: 0.12rem solid black;
+    color: var(--color-primary-light-text);
+    z-index: 1;
+    margin-bottom: -0.1rem;
+}
+
+/* ==========================================================================
+   Main Room Background Image Styles (Only targets the room banner)
+   ========================================================================== */
+.chatroom-button-container a.room-bg-link {
+    width: 100%;
+    cursor: pointer;
+}
+
+.chatroom-button-container a.room-bg-link img { 
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    border: 0.2rem solid var(--color-border-dark);
+    box-sizing: border-box;
+    border-radius: 0.7rem;
+    filter: brightness(0.55);
+    transition: filter 0.2s ease; /* Smooth transition for hover effect */
+}
+
+.chatroom-button-container a.room-bg-link img:hover { 
+    filter: brightness(1.0);
+}
+
+/* ==========================================================================
+   Chat Data Overlay Container (Bottom Right Box)
+   ========================================================================== */
+.chat-data-container { 
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    align-items: center;
+    position: absolute;
+    right: 0.4rem;
+    top: 84%;
+    transform: translateY(-50%);
+    background-color: var(--color-border-dark);
+    border: 0.2rem solid black;
+    width: max-content;
+    border-radius: 0.2rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.amount-allowed-text {
+    font-weight: bold;
+    color: var(--color-primary-light-text);
+    margin-right: 0.2rem;
+}
+
+/* ==========================================================================
+   Tiny Cat Profiles List Layout
+   ========================================================================== */
+.cats-in-room-container { 
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    align-items: center;
+    margin-left: 0.4rem;
+}
+
+.chat-data-container ul { 
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
+    list-style: none;
+    gap: 0.3rem; /* Clean horizontal spacing between cat profiles */
+    padding: 0;
+    margin: 0;
+}
+
+.chat-data-container ul li { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 0.2rem;
+    border: 0.15rem solid black;
+    overflow: hidden; /* Encapsulates the image cleanly within the border radius */
+}
+
+/* Specific styling for the tiny profile images so they don't bloat */
+.cats-in-room-container a img { 
+    display: block; 
+    width: 1rem;
+    height: 1rem;
+    object-fit: cover;
+    filter: none !important; /* Prevents room-level brightness filters from bleeding in */
+}
