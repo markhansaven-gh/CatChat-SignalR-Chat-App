@@ -1,0 +1,217 @@
+	* { 
+		padding: 0;
+		margin: 0;
+		box-sizing: border-box;
+		font-size: 1.15rem;
+		font-family: "Caveat Brush", cursive;
+		font-weight: 400;
+		font-style: normal;
+		color: var(--color-primary-light-text);
+	}
+
+	main { 
+		height: 100%;
+		width: 100%;
+	}
+
+	body { 
+		background-color: lightgreen;
+		width: 100dvw;
+		height: 100dvh;
+		overflow: hidden;
+	}
+
+	#account-create-window-container {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		width: 100%;
+	}
+
+	#container { 
+		background-color: var(--color-primary-light);
+		overflow-y: auto;
+		flex-grow: 1;
+		height: auto;
+		min-height: 0;
+		padding: 0.5rem;
+	}
+
+	#top-bar, #bottom-bar { 
+		display: flex;
+		flex-direction: row;
+		flex-grow: 0;
+		flex-shrink: 0;
+		background-color: var(--color-primary-dark);
+	} 
+
+	#top-bar { 
+		border-bottom: 0.15rem solid black;
+		padding: 0.2rem 0;
+	}
+
+	#bottom-bar { 
+		border-top: 0.15rem solid black;
+		padding: 0.2rem 0;
+		gap: 0.2rem;
+		padding-right: 0.2rem;
+	}
+
+			
+	#back-button { 
+		flex-shrink: 0;
+	} 
+		
+	#message-input { 
+		flex-grow: 1;
+		min-width: 0;
+		border-radius: 1rem;
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+
+	
+	.message-window-bubble-outgoing { 
+		border-bottom-right-radius: 1rem;
+		border-top-left-radius: 1rem;
+		border-bottom-left-radius: 0.25rem;
+
+		background-color: var(--color-primary-dark);
+
+		margin-right: 0.05rem;
+	}
+
+	.message-window-bubble-incoming { 
+		border-bottom-left-radius: 1rem;
+		border-top-right-radius: 1rem;
+		border-bottom-right-radius: 0.25rem;
+		
+		background-color: var(--color-secondary-dark);
+
+		margin-left: 0.05rem;
+	}
+
+	.message-window-bubble { 
+		
+		padding: 0.5rem;
+		border: 0.2rem solid black;
+	}
+
+	.message-base-styling { 
+		display: flex;
+		color: var(--color-primary-light);
+		margin: 0.1rem 0rem;
+	}
+
+	.message-incoming { 
+		flex-direction: row;
+	}
+
+	.message-outgoing { 
+		flex-direction: row-reverse;
+	}
+
+	.message-moderator .message-profile-pic { 
+		display: none;
+	}
+
+	.message-moderator .message-window-bubble { 
+		border-radius: 0;
+		filter: grayscale(100%);
+	}
+	
+	.message-profile-pic { 
+		background: black;
+		flex-shrink: 0;
+		width: 3.5rem;
+		height: 3.5rem;
+		border: 0.2rem solid black;
+		background-size: cover;
+		border-radius: 1rem;
+	} 
+
+	.message-profile-pic:hover {
+		filter: brightness(1.2);
+	}
+
+	.basic-button-styling { 
+		background-color: var(--color-primary-light);
+		border: 1px solid black;
+		border-radius: 0.35rem;
+		cursor: pointer;
+		color: transparent;
+	}
+
+	.message-input-buttons { 
+		flex-shrink: 0;
+	}
+
+	#back-button { 
+		margin-left: 0.5rem;
+		width: 2rem;
+		background-image: url('/images/InChat/svg_inchat_leave.svg');
+		background-size: 45%;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	#back-button:hover { 
+		filter: brightness(1.2);
+	}
+
+	#send-button { 
+		background-image: url('/images/InChat/svg_inchat_send.svg');
+		background-size: 75%;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	#send-button:hover { 
+		filter: brightness(1.2);
+	}
+
+	#emoji-button { 
+		background-image: url('/images/InChat/svg_inchat_emojibutton.svg');
+		background-size: 90%;
+		background-position: center;
+		background-repeat: no-repeat;
+	}
+
+	#emoji-button:hover {
+		filter: brightness(1.2);
+	}
+
+	#top-bar-in-room-profile-images-container {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 0.3rem; 
+		margin-left: 0.5rem; 
+		overflow-x: auto; /* Allows scrolling if tons of cats join! */
+	}
+
+	#top-bar-in-room-text { 
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+		padding-left: 1rem;
+		color: var(--color-primary-light);
+		text-shadow: 2px 2px 4px rgba(0, 10, 36, 0.6);
+	}
+
+	.top-bar-profile-image {
+		width: 2.2rem;
+		height: 2.2rem;
+		border-radius: 0.5rem;
+		border: 0.15rem solid black;
+		object-fit: cover; 
+		background-color: black;
+		display: block; /* Removes tiny default space under inline images */
+	}
+
+	.top-bar-profile-image:hover { 
+		filter: brightness(1.2);
+	}
+
+		 

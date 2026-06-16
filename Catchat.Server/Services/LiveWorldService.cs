@@ -4,8 +4,9 @@ namespace CatChat.Server.Services
 {
     public class LiveCat
     {
-        public string ConnectionId { get; set; }
-        public string Name { get; set; }
+        public string ConnectionId { get; set; } = null!;
+        public string Name { get; set; } = null!;
+        public Guid? chatRoomImInsideId { get; set; } = null!;
     }
 
     public class LiveChatRoom
@@ -19,6 +20,7 @@ namespace CatChat.Server.Services
 
     public class GameWorld
     {
+        public ConcurrentDictionary<string, LiveCat> CatsOnline { get; set; } = new();
         public ConcurrentDictionary<Guid, LiveChatRoom> ActiveRooms { get; set; } = new();
 
         public void AddCatToRoom(Guid roomId, LiveCat newCat)
@@ -39,7 +41,7 @@ namespace CatChat.Server.Services
             }
         }
 
-        private void PrintWorldState(string actionHeader)
+        public void PrintWorldState(string? actionHeader)
         {
             Console.WriteLine("\n=========================================");
             Console.WriteLine(actionHeader);

@@ -9,7 +9,7 @@ using System.Collections.Concurrent;
 
 namespace CatChat.Server.Hubs
 {
-    [Authorize] // Guard stands at the door: rejects anyone missing a valid JWT token
+    [Authorize] // Reject no good JWT tokens, part of the JWT package for ASP.NET Core for user login.
     public class ChatHub : Hub
     {
         private readonly CatChatDbContext _dbContext;
@@ -30,38 +30,56 @@ namespace CatChat.Server.Hubs
             public ConcurrentDictionary<string, LiveCat> CatsInRoom { get; set; } = new();
         }
 
-        // 1. Called by the Angular frontend as soon as a user clicks into a room
-        public async Task JoinRoom(Guid chatRoomId)
+        public override async Task OnConnectedAsync()
         {
-            await Groups.AddToGroupAsync(Context.ConnectionId, chatRoomId.ToString());
+            string username = Context.User?.Identity?.Name ?? "AnonymousCat";
 
-            LiveCat newCat = new LiveCat
+            LiveCat newCat = new LiveCat()
             {
                 ConnectionId = Context.ConnectionId,
-                Name = Context.User?.Identity?.Name ?? "AnonymousCat" // Typo fixed here!
+                Name = username,
+                chatRoomImInsideId = null
             };
 
-            _gameWorld.AddCatToRoom(chatRoomId, newCat);
-            
-            PrintWorldState($"[➕ ADDED] {newCat.Name} joined Room {chatRoomId}");
+            _gameWorld.CatsOnline.TryAdd(Context.ConnectionId, newCat);
+
+            Console.WriteLine($"newCat Connection Established: {newCat.ConnectionId} , {newCat.Name} , {newCat.chatRoomImInsideId}");
+
+            _gameWorld.PrintWorldState($"newCat Connection Established!");
+
+            await base.OnConnectedAsync();
+        }
+
+        public async Task JoinRoom(Guid chatRoomId)
+        {
+            if (_gameWorld.CatsOnline.TryGetValue(Context.ConnectionId, out var cat)) {
+                cat.chatRoomImInsideId = chatRoomId;
+
+                await Groups.AddToGroupAsync(Context.ConnectionId, chatRoomId.ToString());
+                _gameWorld.AddCatToRoom(chatRoomId, cat);
+
+                _gameWorld.PrintWorldState($"[➕ UPDATED] {cat.Name} joined Room {chatRoomId}");
+            } else
+            {
+                throw new HubException("User session not found in global registry!");
+            }
         }
 
         // 2. Called when a user exits a room or switches channels
         public async Task LeaveRoom(Guid chatRoomId)
         {
-            await Groups.RemoveFromGroupAsync(Context.ConnectionId, chatRoomId.ToString());
-
-            // Try to find the cat's name before we remove them so we can print it
-            string catName = "Unknown Cat";
-            if (_gameWorld.ActiveRooms.TryGetValue(chatRoomId, out var room) && 
-                room.CatsInRoom.TryGetValue(Context.ConnectionId, out var leavingCat))
+            if (_gameWorld.CatsOnline.TryGetValue(Context.ConnectionId, out var cat))
             {
-                catName = leavingCat.Name;
+                cat.chatRoomImInsideId = null;
+
+                await Groups.RemoveFromGroupAsync(Context.ConnectionId, chatRoomId.ToString());
+                _gameWorld.RemoveCat(chatRoomId,Context.ConnectionId);
+
+                _gameWorld.PrintWorldState($"[➕ UPDATED] {cat.Name} left Room {chatRoomId}");
+            } else
+            {
+                throw new HubException("User session not found in global registry!");
             }
-
-            _gameWorld.RemoveCat(chatRoomId, Context.ConnectionId);
-
-            PrintWorldState($"[➖ REMOVED] {catName} left Room {chatRoomId}");
         }
 
         public override async Task OnDisconnectedAsync(Exception? exception)
@@ -77,12 +95,11 @@ namespace CatChat.Server.Hubs
                 }
             }
 
-            PrintWorldState($"[🔌 DISCONNECTED] {catName} dropped their connection");
+            _gameWorld.PrintWorldState($"[🔌 DISCONNECTED] {catName} dropped their connection");
 
             await base.OnDisconnectedAsync(exception);
         }
 
-        // 3. The primary engine method for sending and persisting live messages
         public async Task SendMessageToRoom(Guid chatRoomId, string messageText)
         {
             string username = Context.User?.Identity?.Name ?? "AnonymousCat";
@@ -141,22 +158,10 @@ namespace CatChat.Server.Hubs
             return chatRoomLiveDTOList;
         }
 
-        // --- HELPER METHOD TO VISUALIZE RAM STATE ---
-        private void PrintWorldState(string actionHeader)
+        public async Task GetMessagesFromRoom(Guid roomId)
         {
-            Console.WriteLine("\n=========================================");
-            Console.WriteLine(actionHeader);
-            Console.WriteLine("--- CURRENT LIVE WORLD STATE ---");
             
-            foreach (var room in _gameWorld.ActiveRooms)
-            {
-                Console.WriteLine($"Room: {room.Key} | Total Cats: {room.Value.CatsInRoom.Count}");
-                foreach (var cat in room.Value.CatsInRoom.Values)
-                {
-                    Console.WriteLine($"   -> {cat.Name} (ConnID: {cat.ConnectionId})");
-                }
-            }
-            Console.WriteLine("=========================================\n");
         }
+
     }
 }

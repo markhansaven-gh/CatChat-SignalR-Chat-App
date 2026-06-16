@@ -12,7 +12,7 @@ export class SignalRService {
   }
 
   public async initConnection(token: string): Promise<void> {
-    // 3. Assign to the private field
+    
     this._hubConnection = new signalR.HubConnectionBuilder()
       .withUrl('http://localhost:5189/chathub', { 
         accessTokenFactory: () => token,
@@ -28,12 +28,11 @@ export class SignalRService {
       console.error('Handshake failed:', err);
     }
 
-    // 1. Add this to initConnection in SignalRService
     this.hubConnection.onclose(err => {
       console.error('SignalR Connection LOST:', err);
     });
 
-    // 2. Add this if you want to know when it reconnects automatically
+
     this.hubConnection.onreconnected(connectionId => {
       console.log('SignalR Reconnected! New ID:', connectionId);
     });

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { BehaviorSubject, Observable } from 'rxjs'; // 1. Import RxJS types
+import { Router } from '@angular/router';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { SignalRService } from '../services/signalrservice';
 
 @Component({
@@ -11,25 +12,27 @@ import { SignalRService } from '../services/signalrservice';
   styleUrl: './lobby.css',
 })
 export class Lobby implements OnInit {
-  // 2. Define a Subject to hold our data stream
+
   private roomsSubject = new BehaviorSubject<any[]>([]);
-  
-  // 3. Expose as an Observable for the template to consume
   rooms$: Observable<any[]> = this.roomsSubject.asObservable();
 
-  constructor(private signalRService: SignalRService) {}
+  constructor(
+    private signalRService: SignalRService,
+    private router: Router
+  ) {}
 
   async ngOnInit() {
     try {
-        if (this.signalRService.hubConnection) {
-            const data = await this.signalRService.hubConnection.invoke('GetAvailableRooms');
-            
-            // 4. "Push" the new data into the stream
-            // The async pipe in the template will now automatically detect this change
-            this.roomsSubject.next(data);
-        }
+      if (this.signalRService.hubConnection) {
+        const data = await this.signalRService.hubConnection.invoke('GetAvailableRooms');
+        this.roomsSubject.next(data);
+      }
     } catch (err) {
-        console.error("Fetch failed:", err);
+      console.error('Failed to load rooms:', err);
     }
+  }
+
+  goToRoom(roomId: string) {
+    this.router.navigate(['/inchat', roomId]);
   }
 }

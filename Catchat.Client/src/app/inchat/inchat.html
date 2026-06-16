@@ -1,0 +1,231 @@
+<main>
+
+  <div id="account-create-window-container">
+
+    <!-- TOP BAR -->
+    <div id="top-bar">
+
+      <input
+        id="back-button"
+        class="basic-button-styling"
+        type="button"
+        (click)="leaveRoom()"
+      >
+
+      <div id="top-bar-in-room-text">
+        In Room:
+      </div>
+
+      <div id="top-bar-in-room-profile-images-container">
+
+        @for (cat of catSlots; track $index) {
+          <img
+            class="top-bar-profile-image"
+            src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png"
+          >
+        }
+
+      </div>
+
+    </div>
+
+    <div id="container">
+
+      @for (message of messages(); track message.messageId) { 
+
+        @if (userAlias() === message.sendingAlias) { 
+          <div class="message-base-styling message-incoming">
+            <img class="message-profile-pic"
+                src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png">
+            <div class="message-window-bubble message-window-bubble-incoming">
+              <div class="message-text">
+                {{ message.messageText }}
+              </div>
+            </div>
+
+          </div>
+        } @else { 
+          <div class="message-base-styling message-outgoing">
+            <a href="#">
+              <img class="message-profile-pic"
+                  src="images/catprofilepics/Female/Img_CatProfPics_Fem_5.png">
+            </a>
+            <div class="message-window-bubble message-window-bubble-outgoing">
+              <div class="message-text">
+                {{ message.messageText }}
+              </div>
+            </div>
+          </div>
+        }
+
+      }
+      
+    </div>
+
+
+<!-- 
+
+
+
+      <div class="message-base-styling message-moderator">
+        <img class="message-profile-pic">
+
+        <div class="message-window-bubble message-window-bubble-incoming">
+          <div class="message-text">
+            Space Kitty has entered the chat.
+          </div>
+        </div>
+      </div>
+
+      <div class="message-base-styling message-outgoing">
+        <img class="message-profile-pic"
+             src="images/catprofilepics/Female/Img_CatProfPics_Fem_1.png">
+
+        <div class="message-window-bubble message-window-bubble-outgoing">
+          <div class="message-text">
+            Here is a much longer message to show that you can send much much longer messages as well!
+          </div>
+        </div>
+      </div>
+
+      <div class="message-base-styling message-outgoing">
+        <img class="message-profile-pic"
+             src="images/catprofilepics/Female/Img_CatProfPics_Fem_7.png">
+
+        <div class="message-window-bubble message-window-bubble-outgoing">
+          <div class="message-text">
+            ...and here is an even longer message and this will be testing out just how long we can really go when we're writing messages.
+          </div>
+        </div>
+      </div>
+
+      <div class="message-base-styling message-moderator">
+        <img class="message-profile-pic">
+
+        <div class="message-window-bubble message-window-bubble-incoming">
+          <div class="message-text">
+            This moderator message should get bigger enough and all that.
+          </div>
+        </div>
+      </div> -->
+
+
+
+
+
+
+
+
+    <!-- BOTTOM BAR -->
+    <div id="bottom-bar">
+
+      <input
+        [(ngModel)]="draftMessage"
+        id="message-input"
+        type="text"
+        placeholder="Type a message..."
+      >
+
+      <button
+        class="message-input-buttons basic-button-styling"
+        id="emoji-button"
+      >
+        Emo
+      </button>
+
+      <button
+        class="message-input-buttons basic-button-styling"
+        id="send-button"
+        (click)="sendMessage(draftMessage)"
+      >
+        Send
+      </button>
+
+    </div>
+
+  </div>
+
+</main>
+
+<!-- 
+
+<main>
+    
+    <div id="account-create-window-container">
+        <div id="top-bar">
+            <input id="back-button" class="basic-button-styling" type="button">
+            <div id="top-bar-in-room-text">In Room:</div>
+            <div id="top-bar-in-room-profile-images-container">
+            @for (cat of catSlots; track $index) {
+                <img class="top-bar-profile-image"
+                    src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png">
+            }
+            </div>
+        </div>
+        
+
+        <div id="container">
+             
+            <div class="message-base-styling message-incoming" id="message-1">
+                <a href="#"><img class="message-profile-pic" src="../images/catprofilepics/Male/Img_CatProfPics_Male_1.png"></a>
+                <div class="message-window-bubble message-window-bubble-incoming">
+                    <div class="message-text">Hello, this is a message. I'm making this message intentionally long so that we can test line spacing expansion.</div>
+                </div>
+            </div>
+
+            <div class="message-base-styling message-outgoing" id="message-2">
+                <img class="message-profile-pic" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_5.png">
+                <div class="message-window-bubble message-window-bubble-outgoing">
+                    <div class="message-text">Hallo this is the other cat</div>
+                </div>
+            </div>
+
+            <div class="message-base-styling message-moderator" id="message-3">
+                <img class="message-profile-pic">
+                <div class="message-window-bubble message-window-bubble-incoming">
+                    <div class="message-text">Space Kitty has entered the chat.</div>
+                </div>
+            </div>
+
+            <div class="message-base-styling message-outgoing" id="message-4">
+                <img class="message-profile-pic" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_1.png">
+                <div class="message-window-bubble message-window-bubble-outgoing">
+                    <div class="message-text">Here is a much longer message to show that you can send much much longer messages as well!</div>
+                </div>
+            </div>
+
+            <div class="message-base-styling message-outgoing" id="message-5">
+                <img class="message-profile-pic" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_7.png">
+                <div class="message-window-bubble message-window-bubble-outgoing">
+                    <div class="message-text">...and here is an even longer message and this will be testing out just how long we can really go when we're writing messages. Long long long this one should be much longer than the others!</div>
+                </div>
+            </div>
+
+            <div class="message-base-styling message-moderator" id="message-6">
+                <img class="message-profile-pic">
+                <div class="message-window-bubble message-window-bubble-incoming">
+                    <div class="message-text">This moderator message should get bigger enough and all that.</div>
+                </div>
+            </div> 
+            
+            
+        </div>
+        
+
+        <div id="bottom-bar">
+            <input id="message-input" type="text" placeholder="Type a message...">
+            <button class="message-input-buttons basic-button-styling" id="emoji-button">Emo</button>
+            <button class="message-input-buttons basic-button-styling" id="send-button">Send</button>
+        </div>
+    
+
+    </div>
+
+</main> -->
+
+
+
+
+                <!-- <a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_5.png"></a>
+                <a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_1.png"></a>
+                <a href="#"><img class="top-bar-profile-image" src="../images/catprofilepics/Female/Img_CatProfPics_Fem_7.png"></a> -->

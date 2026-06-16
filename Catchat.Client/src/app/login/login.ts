@@ -40,10 +40,19 @@ export class Login {
 
         localStorage.setItem('catchat_jwt_token', response.token);
 
-        await this.signalRService.initConnection(response.token);
+        try { 
+          await this.signalRService.initConnection(response.token);
+        } catch (err) { 
+          console.error(err);
+        }
+
+
+        console.log('Testing getting back the users jwt token decoded:');
+        const testReturnStr = this.accountService.getUsersCatAlias();
+
+
 
         this.router.navigate(['/lobby']);
-
       },
       error: (err: any) => {
         console.error('Account creation error:', err);

@@ -48,7 +48,9 @@ export class AccountCreate {
   constructor(
     private accountService: AccountService,
     private router: Router
-  ) {}
+  ) {
+    console.log('Hello world from account-create!');
+  }
 
   // onFoodChange is probably used with account-create.html? So we basically in Angular create event
     // functions and then use these event functions within our input html elements?
@@ -86,9 +88,10 @@ export class AccountCreate {
 
     console.log('Shipping flat payload directly to API:', profileDto);
 
-    this.accountService.sendHttpPostFromFormData('Profile/Create', profileDto).subscribe({
+    this.accountService.sendHttpPostFromFormData('Profile', profileDto).subscribe({
       next: (response: any) => {
         console.log('Account created smoothly!', response);
+        this.router.navigate(['login']);
       },
       error: (err: any) => {
         console.error('Account creation error:', err);

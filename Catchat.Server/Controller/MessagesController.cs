@@ -11,36 +11,53 @@ namespace CatChat.Server.Controllers
     [Route("api/[controller]")]
     public class MessagesController : ControllerBase
     {
-        private readonly CatChatDbContext _context;
+        private readonly CatChatDbContext _dbContext;
 
-        public MessagesController(CatChatDbContext context)
+        public MessagesController(CatChatDbContext catChatDbContext)
         {
-            _context = context;
+            _dbContext = catChatDbContext;
         }
+
+        // [HttpPost("room/SendMessage")]                              //  Guid catId, Guid chatRoomId
+        // public async Task<IActionResult> SendNewMessage([FromBody] NewMessageDTO newMessageDTO)
+        // {
+        //     Console.WriteLine("Send message to backend here");
+
+        //     return Ok();
+        // }
 
         // GET: api/messages/room/00000000-0000-0000-0000-000000000000
         [HttpGet("room/{chatRoomId}")]
-        public async Task<IActionResult> GetRoomHistory(Guid chatRoomId)
+        public async Task<IActionResult> GetChatRoomMessages(Guid chatRoomId)
         {
-            // Fetch messages for this room, pull the latest 50, and explicitly join the Profiles table
-            var history = await _context.ChatMessages
+            Console.WriteLine("Get Chat Messages Here...");
+
+            List<MessageResponseDTO>? messageResponseDTOs = await _dbContext.ChatMessages
                 .Where(m => m.ChatRoomId == chatRoomId)
                 .OrderByDescending(m => m.DateTimeSent)
                 .Take(50)
                 .Reverse()
-                .Join(_context.Profiles,
+                .Join(_dbContext.Profiles,
                     message => message.ProfileId, // True Foreign Key
                     profile => profile.Id,        // Primary Key
                     (message, profile) => new MessageResponseDTO
                     {
                         MessageId = message.Id,
+                        ChatRoomId = message.ChatRoomId,
                         SendingAlias = profile.LoginAlias,
                         MessageText = message.Message,
                         DateTimeSent = message.DateTimeSent
                     })
                 .ToListAsync();
 
-            return Ok(history);
+            Console.WriteLine($"Messages found ->: {messageResponseDTOs.Count}");
+
+            foreach (MessageResponseDTO messageResponseDTO in messageResponseDTOs)
+            {
+                Console.WriteLine($"Message: {messageResponseDTO.MessageText} -> Sent: {messageResponseDTO.DateTimeSent}");
+            }
+
+            return Ok(messageResponseDTOs);
         }
     }
 }
