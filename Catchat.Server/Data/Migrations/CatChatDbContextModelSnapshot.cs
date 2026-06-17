@@ -42,6 +42,9 @@ namespace Catchat.Server.Data.Migrations
                     b.Property<Guid>("ProfileId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("ProfilePicId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("ChatMessages");

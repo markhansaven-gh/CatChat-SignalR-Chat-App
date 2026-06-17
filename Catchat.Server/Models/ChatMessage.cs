@@ -12,7 +12,7 @@ namespace CatChat.Server.Models {
         public Guid ChatRoomId { get; set; }            // Relational Key
         
         public Guid ProfileId { get; set; }             // Foreign Key
-        public int ProfilePicId { get; set; } 				// Foreign Key
+        public int ProfilePicId { get; set; } 			// Foreign Key
         
         public DateTime DateTimeSent { get; set; } = DateTime.UtcNow;
         

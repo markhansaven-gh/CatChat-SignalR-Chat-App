@@ -3,6 +3,7 @@
         <div id="account-create-main-container">
             <div id="account-create-window-container"> 
 
+
                 @for (room of (rooms$ | async) ?? []; track room.id) {
                     <div 
                         [id]="'chat-room-' + room.id"
@@ -26,7 +27,7 @@
                             <div class="cats-in-room-container">
                                 <ul>
                                     <li class="profile-pics-li">
-                                        Placeholder for profile pics
+                                        <!-- profile mini pics go here -->
                                     </li>
                                 </ul>
                             </div>
@@ -34,70 +35,11 @@
                         </div>
                     </div>
                 }
-                
+
+                <div id="logout-text" class="clickable-logout" (click)="onLogout()">Logout</div>              
 
             </div>
         </div>
 
     </main>
 
-
-
-
-<!-- 
-                @for (room of availableRooms; track room.id) { 
-
-                    <div [id]="'chat-room-' + room.id" class="chatroom-button-container">
-                        <div class="chatroom-title-text">{{ room.name }}</div>
-                        <a class="room-bg-link" href="#">
-                            <img [src]="'images/ChatRooms/' + room.pngFilePath">
-                        </a>
-                        <div class="chat-data-container">
-                            <div class="amount-allowed-text">0/{{ room.maxCats }}</div>
-                            <div class="cats-in-room-container">
-                                <ul>
-                                    <li class="profile-pics-li">
-                                        <a href="#">
-                                            <img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png">
-                                        </a>
-                                    </li>
-                                    <li class="profile-pics-li">
-                                        <a href="#">
-                                            <img src="images/catprofilepics/Male/Img_CatProfPics_Male_2.png">
-                                        </a>
-                                    </li>
-                                    <li class="profile-pics-li">
-                                        <a href="#">
-                                            <img src="images/catprofilepics/Male/Img_CatProfPics_Male_3.png">
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                } -->
-
-
-<!-- 
-                <div id="chat-room-2" class="chatroom-button-container">
-                    <div class="chatroom-title-text">The Closet</div>
-                    <a class="room-bg-link" href="#"><img src="images/ChatRooms/img_chatrooms_thecloset.png"></a>
-                    <div class="chat-data-container">
-                        <div class="amount-allowed-text">2/2</div>
-                        <div class="cats-in-room-container">
-                            <ul>
-                                <li class="profile-pics-li">
-                                    <a href="#">
-                                        <img src="images/catprofilepics/Female/Img_CatProfPics_Fem_1.png">
-                                    </a>
-                                </li>
-                                <li class="profile-pics-li">
-                                    <a href="#">
-                                        <img src="images/catprofilepics/Female/Img_CatProfPics_Fem_6.png">
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div> -->

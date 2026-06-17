@@ -9,5 +9,6 @@ namespace CatChat.Server.DTOs
         public string SendingAlias { get; set; } = string.Empty;
         public string MessageText { get; set; } = string.Empty;
         public DateTime DateTimeSent { get; set; }
+        public int ProfilePicId { get; set; }
     }
 }

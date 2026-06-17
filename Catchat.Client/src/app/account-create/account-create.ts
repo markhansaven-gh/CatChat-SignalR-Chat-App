@@ -46,7 +46,7 @@ export class AccountCreate {
   selectedFood: CatFood = this.favoriteFoods[2]; 
 
   constructor(
-    private accountService: AccountService,
+    public accountService: AccountService,
     private router: Router
   ) {
     console.log('Hello world from account-create!');

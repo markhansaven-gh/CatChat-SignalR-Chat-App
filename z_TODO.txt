@@ -1,0 +1,5 @@
+
++ cats in room inside the room itself. 
+-------------------------
++ max cats per room have to be enforced.
++ if you type the wrong password you should get an error. 

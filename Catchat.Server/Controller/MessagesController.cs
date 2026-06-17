@@ -18,13 +18,6 @@ namespace CatChat.Server.Controllers
             _dbContext = catChatDbContext;
         }
 
-        // [HttpPost("room/SendMessage")]                              //  Guid catId, Guid chatRoomId
-        // public async Task<IActionResult> SendNewMessage([FromBody] NewMessageDTO newMessageDTO)
-        // {
-        //     Console.WriteLine("Send message to backend here");
-
-        //     return Ok();
-        // }
 
         // GET: api/messages/room/00000000-0000-0000-0000-000000000000
         [HttpGet("room/{chatRoomId}")]
@@ -46,7 +39,8 @@ namespace CatChat.Server.Controllers
                         ChatRoomId = message.ChatRoomId,
                         SendingAlias = profile.LoginAlias,
                         MessageText = message.Message,
-                        DateTimeSent = message.DateTimeSent
+                        DateTimeSent = message.DateTimeSent,
+                        ProfilePicId = message.ProfilePicId
                     })
                 .ToListAsync();
 

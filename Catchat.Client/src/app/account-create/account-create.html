@@ -3,14 +3,11 @@
   <div id="account-create-main-container">
     <div id="account-create-window-container"> 
 
-      <!-- So wnow that we've imported forms modle and ng form we can use this here, but 
-        where it takes a little bit of getting used to is that we have to remember 
-        that we imported the ngForm module in account-create.ts -->
+
       <form #accountForm="ngForm" (ngSubmit)="onAccountCreate(accountForm)">
 
         <div class="input-container" id="select-gender-container">
           <label class="title-label" for="select-gender">I am:
-                                                <!-- I don't udnerstand ngModel="0" here? -->
             <select id="select-gender" name="Gender" ngModel="0">
                 <option value="0">Male</option>
                 <option value="1">Female</option>
@@ -37,14 +34,30 @@
           </div>
         </div>
 
-        <div class="images-container">
-          <img src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png" alt="Profile Pic">
-        </div>
-        <div class="buttons-container" id="select-profile-pic-button-container">
-                                                                        <!-- I'm supposing that onSelectProfilePic will be used later... -->
-          <button type="button" class="buttons" id="select-profile-pic-button" (click)="onSelectProfilePic()">Select Profile Pic</button>
-        </div>
 
+
+      <div class="images-container">
+        <img [src]="accountService.getCatProfilePicPath(selectedProfilePicId)" alt="Profile Pic">
+      </div>
+
+      <div class="select-the-best-container">
+        <label class="title-label" for="select-profile-pic">My cat appearance:
+          <select id="select-profile-pic" name="ProfilePicId" [(ngModel)]="selectedProfilePicId">
+            <optgroup label="Male Cats">
+              @for (id of [0,1,2,3,4,5,6]; track id) {
+                <option [value]="id">Male Cat {{ id + 1 }}</option>
+              }
+            </optgroup>
+            <optgroup label="Female Cats">
+              @for (id of [7,8,9,10,11,12,13]; track id) {
+                <option [value]="id">Female Cat {{ id - 6 }}</option>
+              }
+            </optgroup>
+          </select>
+        </label>
+      </div>
+
+      
         <div class="images-container">
           <img [src]="'images/BestFoods/' + selectedFood.pngFilePath" [alt]="selectedFood.name">
         </div>
@@ -65,6 +78,8 @@
           <label class="title-label" for="my-saying">Your saying:</label>
           <textarea id="my-saying" name="Saying" rows="4" maxlength="85" spellcheck="false" ngModel>Input your saying here.</textarea>
         </div>
+
+
 
         <div class="buttons-container" id="create-button-container">
                                                                 <!-- Except this input does'nt have an ngModel interesting...

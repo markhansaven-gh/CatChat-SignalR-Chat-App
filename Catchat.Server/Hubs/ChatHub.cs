@@ -100,6 +100,8 @@ namespace CatChat.Server.Hubs
             await base.OnDisconnectedAsync(exception);
         }
 
+
+
         public async Task SendMessageToRoom(Guid chatRoomId, string messageText)
         {
             string username = Context.User?.Identity?.Name ?? "AnonymousCat";
@@ -110,11 +112,15 @@ namespace CatChat.Server.Hubs
                 throw new HubException("Invalid user context inside token payload.");
             }
 
+            string? picIdClaim = Context.User?.FindFirst("profile_pic_id")?.Value;
+            int profilePicId = int.TryParse(picIdClaim, out int picId) ? picId : 1;
+
             ChatMessage newMsg = new ChatMessage
             {
                 Id           = Guid.NewGuid(),
                 ChatRoomId   = chatRoomId,
                 ProfileId    = profileId,
+                ProfilePicId = profilePicId,
                 DateTimeSent = DateTime.UtcNow,
                 Message      = messageText
             };
@@ -122,14 +128,20 @@ namespace CatChat.Server.Hubs
             await _dbContext.ChatMessages.AddAsync(newMsg);
             await _dbContext.SaveChangesAsync();
 
-            await Clients.Group(chatRoomId.ToString()).SendAsync(
-                "ReceiveMessage", 
-                username, 
-                messageText, 
-                newMsg.DateTimeSent, 
-                chatRoomId
-            );
+            var broadcastPayload = new
+            {
+                messageId = newMsg.Id,
+                chatRoomId = chatRoomId,
+                sendingAlias = username,
+                messageText = messageText,
+                dateTimeSent = newMsg.DateTimeSent,
+                profilePicId = profilePicId
+            };
+
+
+            await Clients.Group(chatRoomId.ToString()).SendAsync("ReceiveMessage", broadcastPayload);
         }
+
 
         public async Task<List<ChatRoomLiveDTO>> GetAvailableRooms()
         {

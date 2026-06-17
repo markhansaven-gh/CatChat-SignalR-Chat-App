@@ -29,14 +29,14 @@
 
     </div>
 
-    <div id="container">
+    <div id="container" #chatContainer>
 
       @for (message of messages(); track message.messageId) { 
 
         @if (userAlias() === message.sendingAlias) { 
           <div class="message-base-styling message-incoming">
             <img class="message-profile-pic"
-                src="images/catprofilepics/Male/Img_CatProfPics_Male_1.png">
+                [src]="accountService.getCatProfilePicPath(message.profilePicId)">
             <div class="message-window-bubble message-window-bubble-incoming">
               <div class="message-text">
                 {{ message.messageText }}
@@ -46,10 +46,10 @@
           </div>
         } @else { 
           <div class="message-base-styling message-outgoing">
-            <a href="#">
+            <!-- <a href="#"> -->
               <img class="message-profile-pic"
-                  src="images/catprofilepics/Female/Img_CatProfPics_Fem_5.png">
-            </a>
+                  [src]="accountService.getCatProfilePicPath(message.profilePicId)">
+            <!-- </a> -->
             <div class="message-window-bubble message-window-bubble-outgoing">
               <div class="message-text">
                 {{ message.messageText }}
@@ -62,6 +62,40 @@
       
     </div>
 
+
+    <!-- BOTTOM BAR -->
+    <div id="bottom-bar">
+
+      <input
+        [(ngModel)]="draftMessageSignal"
+        id="message-input"
+        type="text"
+        placeholder="Type a message..."
+      >
+
+      <button
+        class="message-input-buttons basic-button-styling"
+        id="emoji-button"
+      >
+        Emo
+      </button>
+
+      <button
+        class="message-input-buttons basic-button-styling"
+        id="send-button"
+        (click)="sendMessage(draftMessageSignal())"
+      >
+        Send
+      </button>
+
+    </div>
+
+  </div>
+
+</main>
+
+
+<!-- DO NOT DELETE THIS CODE YET UNTIL WE IMPLEMENT MODERATOR MESSAGES!!! -->
 
 <!-- 
 
@@ -116,36 +150,6 @@
 
 
 
-    <!-- BOTTOM BAR -->
-    <div id="bottom-bar">
-
-      <input
-        [(ngModel)]="draftMessage"
-        id="message-input"
-        type="text"
-        placeholder="Type a message..."
-      >
-
-      <button
-        class="message-input-buttons basic-button-styling"
-        id="emoji-button"
-      >
-        Emo
-      </button>
-
-      <button
-        class="message-input-buttons basic-button-styling"
-        id="send-button"
-        (click)="sendMessage(draftMessage)"
-      >
-        Send
-      </button>
-
-    </div>
-
-  </div>
-
-</main>
 
 <!-- 
 

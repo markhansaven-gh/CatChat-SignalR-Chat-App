@@ -3,6 +3,7 @@ import { FormsModule, NgForm } from '@angular/forms'; // 1. Import FormsModule h
 import { AccountService } from '../services/account';
 import { Router } from '@angular/router'
 import { SignalRService } from '../services/signalrservice'
+import { RouterModule } from '@angular/router';
 
   export interface ProfileLoginDTO { 
     LoginAlias: string,
@@ -12,7 +13,7 @@ import { SignalRService } from '../services/signalrservice'
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule], // 2. Add FormsModule to the imports array
+  imports: [FormsModule, RouterModule],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -33,25 +34,14 @@ export class Login {
       LoginPasswordStr: formValues.password || ''
     };
 
-
     this.accountService.sendHttpPostFromFormData('Auth/Login', profileLoginDTO).subscribe({
       next: async (response: any) => {
-        console.log('Account logged in smoothly!', response);
-
         localStorage.setItem('catchat_jwt_token', response.token);
-
         try { 
           await this.signalRService.initConnection(response.token);
         } catch (err) { 
           console.error(err);
         }
-
-
-        console.log('Testing getting back the users jwt token decoded:');
-        const testReturnStr = this.accountService.getUsersCatAlias();
-
-
-
         this.router.navigate(['/lobby']);
       },
       error: (err: any) => {
