@@ -21,7 +21,7 @@ export class Inchat implements OnInit {
   draftMessageSignal: WritableSignal<string> = signal('');
   roomId: string | null                     = null;
   userAlias: WritableSignal<string>         = signal('');
-  messages                                  = signal<any[]>([]);
+  messages: WritableSignal<any>             = signal<any[]>([]);
   catSlots: number[]                        = [];
 
   constructor(
@@ -63,10 +63,6 @@ export class Inchat implements OnInit {
     });
 
 
-
-
-
-
     // Replace your old SignalR try/catch block inside ngOnInit with this:
     try {
       console.log('[SignalR Setup] Verifying connection state...');
@@ -97,21 +93,12 @@ export class Inchat implements OnInit {
     }
 
 
-
-
-
-
-
- 
-
-
   }
 
 
   async ngAfterViewInit() { 
     console.log(`**** chatContainer: ${this.chatContainer}`);
   }
-
 
 
   async sendMessage(newMessageStr: string) { 
@@ -164,8 +151,5 @@ export class Inchat implements OnInit {
       console.error('Container auto-scroll execution failed:', err);
     }
   }
-
-
-
 
 }
