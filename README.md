@@ -16,8 +16,7 @@ It's a chat application designed to provide a responsive and secure communicatio
 
 ## Technology
 
-The client is built with Angular, TypeScript, RxJS, and the Microsoft SignalR client. The server uses ASP.NET Core, Entity Framework Core, SignalR, and SQL Server. Password handling and token creation are kept in separate services.
-
+The client is built with Angular, TypeScript, RxJS, and the Microsoft SignalR client. The server uses ASP.NET Core, Entity Framework Core, SignalR, and SQL Server.
 ## Local Setup
 
 1. Copy `Catchat.Server/appsettings.example.json` to `Catchat.Server/appsettings.json`.
