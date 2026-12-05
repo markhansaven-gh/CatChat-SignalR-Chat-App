@@ -25,7 +25,6 @@ namespace CatChat.Server.Services
         public string CreateToken(Profile profile)
         {
 
-
             // We need to store this as well into the JWT token!! -> profile.ProfilePicId, it's a GUID!
 
             // Claims are facts about the user embedded securely inside the token payload

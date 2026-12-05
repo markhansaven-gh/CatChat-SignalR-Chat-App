@@ -25,8 +25,8 @@ namespace CatChat.Server.Models {
 		
 		public GenderSelect Gender { get; set; } = GenderSelect.Male;
 		
-		public int ProfilePicId { get; set; } 				// Relational Key
-		public int FavoriteFoodId { get; set; } 			// Relational Key
+		public int ProfilePicId { get; set; } 				// Foreign Key
+		public int FavoriteFoodId { get; set; } 			// Foreign Key
 
 		[Required]
 		[MaxLength(255)]

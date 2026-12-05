@@ -1,2 +1,13 @@
 __CSSHTML_Template/images/
 __KritaFiles/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Local application secrets
+Catchat.Server/appsettings.json
+__CSSHTML_Template/personalAccessToken.txt
+
+# Editor backup files
+*~

@@ -62,19 +62,14 @@ export class Inchat implements OnInit {
       error: (err) => console.error('[HTTP History Fetch] Failed to pull historical messages:', err)
     });
 
-
-    // Replace your old SignalR try/catch block inside ngOnInit with this:
     try {
       console.log('[SignalR Setup] Verifying connection state...');
       
-      // 1. If the guard started it but it's still connecting, wait for it!
-      // We can poll or explicitly await the initialization path
       if (!this.signalRService.isConnected()) {
         console.log('[SignalR Setup] Connection is not fully up yet. Awaiting initialization...');
         await this.signalRService.startConnection(); 
       }
 
-      // 2. Now that we are guaranteed to be connected, proceed safely
       if (this.signalRService.hubConnection) {
         console.log(`[SignalR Action] Invoking JoinRoom for ID: ${this.roomId}`);
         await this.signalRService.hubConnection.invoke('JoinRoom', this.roomId);
@@ -92,14 +87,11 @@ export class Inchat implements OnInit {
       console.error('Room subscription pipeline execution failed:', err);
     }
 
-
   }
-
 
   async ngAfterViewInit() { 
     console.log(`**** chatContainer: ${this.chatContainer}`);
   }
-
 
   async sendMessage(newMessageStr: string) { 
     console.log(`[Action UI] Send triggered. Text buffer: "${this.draftMessageSignal()}"`);
