@@ -1,6 +1,9 @@
 # CatChat SignalR Chat App
 
-CatChat is a full-stack, real-time chat application designed to provide a responsive and secure communication experience. The project combines an Angular client with an ASP.NET Core server, using SignalR to deliver messages and room updates instantly through persistent connections.
+CatChat app was something I created so that I could start to delve into how
+SignalR and a real-time full-stack application works.
+
+It's a chat application designed to provide a responsive and secure communication experience. The project combines an Angular client with an ASP.NET Core server, using SignalR to deliver messages and room updates instantly through persistent connections.
 
 ## Features
 
@@ -13,7 +16,7 @@ CatChat is a full-stack, real-time chat application designed to provide a respon
 
 ## Technology
 
-The client is built with Angular, TypeScript, RxJS, and the Microsoft SignalR client. The server uses ASP.NET Core, Entity Framework Core, SignalR, and SQL Server. Password and token services are separated from controllers to support a clear and maintainable application structure.
+The client is built with Angular, TypeScript, RxJS, and the Microsoft SignalR client. The server uses ASP.NET Core, Entity Framework Core, SignalR, and SQL Server. Password handling and token creation are kept in separate services.
 
 ## Local Setup
 
