@@ -24,4 +24,4 @@ The client is built with Angular, TypeScript, RxJS, and the Microsoft SignalR cl
 3. Run `dotnet run --project Catchat.Server` to start the API.
 4. Run `npm install` and `npm start` from `Catchat.Client` to start the Angular application.
 
-The Angular development server runs at `http://localhost:4200`. Local configuration and credentials are intentionally excluded from source control.
+The Angular development server runs at `http://localhost:4200`. 
